@@ -355,12 +355,12 @@ img.account-avatar { object-fit: cover; }
 }
 .dispatch-cover h1 { font:750 clamp(3.5rem,7.7vw,6.5rem)/.88 var(--font); letter-spacing:-.08em; margin-bottom:1.4rem; }
 .dispatch-cover h1 em { font-style:normal; color:#a8ecc6; }
-.dispatch-cover .lede { color:#dedbea; max-width:42%; font-size:1.05rem; }
+.dispatch-cover .lede { color:#dedbea; margin-inline:0; max-width:46%; font-size:1.05rem; }
 .dispatch-signup { max-width:46%; margin:1.7rem 0; }
 .dispatch-signup label { display:block; font-weight:700; color:#f5eddc; }
 .dispatch-fields { display:flex; gap:.4rem; flex-wrap:wrap; margin:.5rem 0; }
-.dispatch-fields input { flex:1 1 10rem; min-width:0; background:#fff; color:#151624; padding:.7rem; }
-.dispatch-fields button { background:#a8ecc6; color:#151624; padding:.7rem 1rem; cursor:pointer; font-weight:700; }
+.dispatch-fields input { flex:1 1 10rem; min-width:0; background:#fff; color:#151624; border:1px solid #737085; border-radius:2px; padding:.7rem; }
+.dispatch-fields button { background:#a8ecc6; color:#151624; border:1px solid #a8ecc6; border-radius:2px; padding:.7rem 1rem; cursor:pointer; font-weight:700; }
 .dispatch-cover small { color:#cfcbdb; }
 .dispatch-cover .cta { justify-content:flex-start; flex-wrap:wrap; }
 .dispatch-cover .cta a { color:#f5eddc; background:#151624; border-color:#737085; }
