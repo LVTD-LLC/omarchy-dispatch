@@ -25,10 +25,10 @@ use app_auth::User;
 use maud::{DOCTYPE, Markup, PreEscaped, html};
 
 pub const SITE_NAME: &str = "Omarchy Dispatch";
-pub const HOME_TITLE: &str = "Ship your SaaS in Rust";
+pub const HOME_TITLE: &str = "Field notes from the Omarchy community";
 /// Search and link-preview summary for pages that do not pass their own description.
 pub const SITE_DESCRIPTION: &str =
-    "Accounts, sessions and a dashboard, already wired. A fast, server-rendered SaaS built in Rust.";
+    "Independent weekly coverage of Omarchy builds, desktop setups, and community discoveries.";
 /// Alt text for `assets/og-image.png`; update both together (see app/og-image/).
 const OG_IMAGE_ALT: &str = "Ship your SaaS in Rust.";
 

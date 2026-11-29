@@ -6,9 +6,18 @@ use time::macros::format_description;
 
 pub fn home() -> Markup {
     html! {
-        section class="hero screen" {
-            h1 { "Omarchy Dispatch" }
+        section class="dispatch-cover" {
+            h1 { "Omarchy" br; em { "Dispatch" } }
             p class="lede" { "An independent weekly covering what people are building, customizing, and sharing with Omarchy." }
+            form class="dispatch-signup" method="post" action="https://omarchy-dispatch-listmonk.cr.lvtd.dev/subscription/form" {
+                label for="dispatch-email" { "Get the weekly dispatch" }
+                div class="dispatch-fields" {
+                    input id="dispatch-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required;
+                    input type="hidden" name="l" value="48ec43bf-2850-4436-aac6-3ca925faeac9";
+                    button type="submit" { "Subscribe" }
+                }
+                small { "One email a week. Confirm your address to join." }
+            }
             div class="cta" {
                 a class="btn btn-primary btn-lg" href="/blog" { "Read the dispatch" }
                 a class="btn btn-lg" href="/blog/rss.xml" { "Follow via RSS" }
