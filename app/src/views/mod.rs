@@ -30,7 +30,7 @@ pub const HOME_TITLE: &str = "Field notes from the Omarchy community";
 pub const SITE_DESCRIPTION: &str =
     "Independent weekly coverage of Omarchy builds, desktop setups, and community discoveries.";
 /// Alt text for `assets/og-image.png`; update both together (see app/og-image/).
-const OG_IMAGE_ALT: &str = "Ship your SaaS in Rust.";
+const OG_IMAGE_ALT: &str = "Omarchy Dispatch wordmark beside a moonlit contour landscape.";
 
 /// `08 Oct 2026`, for account and key listings.
 pub fn short_date(t: time::OffsetDateTime) -> String {
@@ -126,6 +126,7 @@ pub fn layout_with_metadata(
                             a href=(attribution::URL) { (attribution::CREDIT) }
                         }
                         nav aria-label="Footer" {
+                            a class="muted" href=(state.asset_url("omarchy-dispatch-media-kit.zip")) download { "Media kit" }
                             @if cfg!(feature = "docs") { a class="muted" href="/docs" { "Docs" } }
                             @if cfg!(feature = "blog") {
                                 a class="muted" href="/blog" { "Blog" }
@@ -253,10 +254,8 @@ fn account_actions(_: &AppState, _: &Page<'_>) -> Markup {
 }
 
 pub fn logo() -> Markup {
-    html! { svg class="icon brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" {
-        path d="M3 17h18l-2 4H5l-2-4z" {}
-        path d="M5 17V9l7-5 7 5v8" {}
-        path d="M12 4v13" {}
+    html! { svg class="icon brand-icon" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true" {
+        path d="M2 5h22v3l-11 8z M2 9l10 8-4 4-6-5z M15 16l9-6v8l-9 6-5-2z" {}
     } }
 }
 pub fn sun_icon() -> Markup {

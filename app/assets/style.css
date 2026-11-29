@@ -331,20 +331,41 @@ img.account-avatar { object-fit: cover; }
   .settings-toc a { padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; }
 }
 
+/* Signal Ridge: light paper and dark phosphor editions share a tiled desktop grid. */
+:root {
+  --bg:#f2f0e7; --bg-soft:#eae7de; --card:#faf8f0; --fg:#1c1d30; --fg-muted:#55566b;
+  --border:#cbc9cf; --border-strong:#878598; --accent:#4d4177; --accent-soft:#e7e1f4;
+  --radius:3px;
+}
+:root[data-theme="dark"] {
+  --bg:#151624; --bg-soft:#1c1d31; --card:#202135; --fg:#f5eddc; --fg-muted:#c3bfd3;
+  --border:#45445b; --border-strong:#76728d; --accent:#a8ecc6; --accent-soft:#263a36;
+}
+.brand, h1, h2 { letter-spacing:-.045em; }
+.header-actions, .site-footer, .dispatch-cover label, .dispatch-cover small { font-family:var(--mono); }
 .dispatch-cover {
-  max-width: 64rem; margin: clamp(1rem, 5vw, 4rem) auto;
-  padding: clamp(1.5rem, 6vw, 5rem);
-  background: #172722; color: #f1f1dc; border-top: .45rem solid #b9dc83;
+  position:relative; isolation:isolate; overflow:hidden;
+  margin:clamp(1rem,4vw,3.5rem) auto; padding:clamp(1.2rem,5vw,4rem);
+  background:#151624; color:#f5eddc; border:1px solid #5e5c74; box-shadow:5px 5px 0 #a69aef;
 }
-.dispatch-cover h1 {
-  font: 600 clamp(3.5rem, 10vw, 8rem)/.87 Georgia, serif;
-  letter-spacing: -.065em; margin: 0 0 1.5rem;
+.dispatch-cover::before {
+  content:""; position:absolute; inset:0 0 0 53%; z-index:-1;
+  background:#151624 url("signal-ridge.png") center / cover no-repeat;
+  border-left:1px solid #45445b;
 }
-.dispatch-cover h1 em { color: #c8eba0; font-weight: 400; }
-.dispatch-cover .lede { max-width: 43ch; color: #dae0d3; }
-.dispatch-signup { max-width: 34rem; border-block: 1px solid #61776a; padding: 1.5rem 0; margin-block: 2rem; }
-.dispatch-signup label { display: block; color: inherit; font-weight: 700; }
-.dispatch-fields { display: flex; flex-wrap: wrap; gap: .5rem; margin: .55rem 0; }
-.dispatch-fields input { flex: 1 1 13rem; min-width: 0; background: #fff; color: #172722; padding: .75rem; }
-.dispatch-fields button { background: #c8eba0; color: #172722; padding: .75rem 1.3rem; font-weight: 700; cursor: pointer; }
-.dispatch-cover .cta a { color: #f1f1dc; background: transparent; border-color: #899e90; }
+.dispatch-cover h1 { font:750 clamp(3.5rem,7.7vw,6.5rem)/.88 var(--font); letter-spacing:-.08em; margin-bottom:1.4rem; }
+.dispatch-cover h1 em { font-style:normal; color:#a8ecc6; }
+.dispatch-cover .lede { color:#dedbea; max-width:42%; font-size:1.05rem; }
+.dispatch-signup { max-width:46%; margin:1.7rem 0; }
+.dispatch-signup label { display:block; font-weight:700; color:#f5eddc; }
+.dispatch-fields { display:flex; gap:.4rem; flex-wrap:wrap; margin:.5rem 0; }
+.dispatch-fields input { flex:1 1 10rem; min-width:0; background:#fff; color:#151624; padding:.7rem; }
+.dispatch-fields button { background:#a8ecc6; color:#151624; padding:.7rem 1rem; cursor:pointer; font-weight:700; }
+.dispatch-cover small { color:#cfcbdb; }
+.dispatch-cover .cta { justify-content:flex-start; flex-wrap:wrap; }
+.dispatch-cover .cta a { color:#f5eddc; background:#151624; border-color:#737085; }
+@media(max-width:720px) {
+  .dispatch-cover { padding-top:clamp(9rem,38vw,15rem); }
+  .dispatch-cover::before { inset:0 0 auto; height:clamp(7.5rem,32vw,13rem); background-position:center 50%; border:0; }
+  .dispatch-cover .lede,.dispatch-signup { max-width:100%; }
+}
