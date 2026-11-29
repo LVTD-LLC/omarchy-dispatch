@@ -369,3 +369,8 @@ img.account-avatar { object-fit: cover; }
   .dispatch-cover::before { inset:0 0 auto; height:clamp(7.5rem,32vw,13rem); background-position:center 50%; border:0; }
   .dispatch-cover .lede,.dispatch-signup { max-width:100%; }
 }
+@font-face {
+  font-family:"Space Grotesk"; font-style:normal; font-weight:300 700; font-display:swap;
+  src:url("fonts/space-grotesk.woff2") format("woff2");
+}
+.brand, h1, h2, .dispatch-cover h1 { font-family:"Space Grotesk",var(--font); }
