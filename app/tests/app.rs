@@ -239,7 +239,7 @@ async fn without_auth_there_are_no_account_routes_or_links(pool: PgPool) {
     for link in ["href=\"/sign-up\"", "href=\"/sign-in\"", "href=\"/dashboard\""] {
         assert!(!body.contains(link), "{link}");
     }
-    assert!(body.contains("Get in touch"));
+    assert!(body.contains("Read the dispatch"));
     let (_, _, privacy) = send(&app, get("/privacy", None)).await;
     assert!(!privacy.contains("Mailgun") && !privacy.contains("session cookie"), "{privacy}");
 }

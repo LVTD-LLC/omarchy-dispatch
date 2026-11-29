@@ -672,3 +672,16 @@ prepared once at startup, with scripts and navigation omitted.
 curl -sS -L -i -H 'Accept: text/markdown' http://localhost:3000/
 curl -sS -L -i -H 'Accept: text/html' http://localhost:3000/
 ```
+
+## Publishing Omarchy Dispatch
+
+Scribe researches one weekly issue. For each community project, link to the original
+builder and source (repository, demo, or original post). Write articles in
+`app/content/blog/` using the front matter in `welcome.md`. Preview via pull
+request; merging to main runs CI and deploys the site. Published articles also
+appear at `/blog/rss.xml`.
+
+Email is separate: prepare the issue as a draft in the dedicated listmonk
+instance, select **Omarchy Dispatch Weekly** (double opt-in), and send a test
+before scheduling. Site accounts are not newsletter subscribers. Public email
+signup should open only after the sending domain and confirmation flow are verified.
