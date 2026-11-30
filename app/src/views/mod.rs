@@ -218,30 +218,24 @@ fn navbar(state: &AppState, page: &Page<'_>) -> Markup {
     }
 }
 
-/// The account menu when signed in, else sign-in and sign-up buttons.
+/// Account controls for existing signed-in sessions only.
 #[cfg(feature = "auth")]
 fn account_actions(state: &AppState, page: &Page<'_>) -> Markup {
     html! {
-        @match page.user {
-            Some(user) => {
-                details class="account-menu" {
-                    summary aria-label="Account menu" {
-                        (account_avatar(state, user))
-                        svg class="account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" { path d="m4 6 4 4 4-4" {} }
-                    }
-                    div class="account-dropdown" {
-                        div class="account-identity" { span { "Signed in as" } strong { (user.email) } }
-                        @if user.is_admin {
-                            a href="/admin" aria-current=[(page.path == "/admin").then_some("page")] { "Admin panel" }
-                        }
-                        a href="/settings" aria-current=[(page.path == "/settings").then_some("page")] { "Account settings" }
-                        form method="post" action="/sign-out" { button type="submit" { "Sign out" } }
-                    }
+        @if let Some(user) = page.user {
+            details class="account-menu" {
+                summary aria-label="Account menu" {
+                    (account_avatar(state, user))
+                    svg class="account-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" { path d="m4 6 4 4 4-4" {} }
                 }
-            }
-            None => {
-                a class="btn" href="/sign-in" { "Sign in" }
-                a class="btn btn-primary" href="/sign-up" { "Get started" }
+                div class="account-dropdown" {
+                    div class="account-identity" { span { "Signed in as" } strong { (user.email) } }
+                    @if user.is_admin {
+                        a href="/admin" aria-current=[(page.path == "/admin").then_some("page")] { "Admin panel" }
+                    }
+                    a href="/settings" aria-current=[(page.path == "/settings").then_some("page")] { "Account settings" }
+                    form method="post" action="/sign-out" { button type="submit" { "Sign out" } }
+                }
             }
         }
     }

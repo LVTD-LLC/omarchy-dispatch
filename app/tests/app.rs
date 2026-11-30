@@ -1112,7 +1112,7 @@ async fn account_navigation_and_appearance_match_enabled_features(pool: PgPool) 
     assert_eq!(settings.contains("Profile picture"), cfg!(feature = "storage"));
     assert_eq!(settings.contains("action=\"/settings/avatar\""), cfg!(feature = "storage"));
     let (_, _, public) = send(&app, get("/", None)).await;
-    assert!(public.contains("href=\"/sign-in\"") && public.contains("href=\"/sign-up\""));
+    assert!(!public.contains("href=\"/sign-in\"") && !public.contains("href=\"/sign-up\""));
     assert!(!public.contains("<details class=\"account-menu\""));
 }
 
