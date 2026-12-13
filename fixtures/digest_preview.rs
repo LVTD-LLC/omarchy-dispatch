@@ -5,7 +5,7 @@ pub fn digest_preview(headlines: &[String], limit: usize) -> &[String] {
     &headlines[..count]
 }
 
-/// Percentage of deliveries opened, rounded down. No deliveries means zero.
+/// Percentage of deliveries opened, rounded down. Zero deliveries must return zero.
 pub fn open_rate(opened: u32, delivered: u32) -> u32 {
     if delivered == 0 {
         return 0;
