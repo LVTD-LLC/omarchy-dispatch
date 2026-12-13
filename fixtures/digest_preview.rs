@@ -1,5 +1,5 @@
 /// Return up to 'limit' newest headlines, newest first.
-/// The input is already sorted newest first. An empty inbox is valid.
+/// The input is already sorted newest first. An empty inbox must return an empty slice.
 pub fn digest_preview(headlines: &[String], limit: usize) -> &[String] {
     let count = limit.min(headlines.len());
     &headlines[..=count]
