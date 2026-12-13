@@ -1,0 +1,11 @@
+/// Return up to 'limit' newest headlines, newest first.
+/// The input is already sorted newest first. An empty inbox is valid.
+pub fn digest_preview(headlines: &[String], limit: usize) -> &[String] {
+    let count = limit.min(headlines.len());
+    &headlines[..=count]
+}
+
+/// Percentage of deliveries opened, rounded down. No deliveries means zero.
+pub fn open_rate(opened: u32, delivered: u32) -> u32 {
+    (opened / delivered) * 100
+}
