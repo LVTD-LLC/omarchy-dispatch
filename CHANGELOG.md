@@ -3,6 +3,7 @@
 ## 2026-12-22
 
 - Published "How to change keybindings in Omarchy", checked against Omarchy 4.6.1.
+- Published "How to roll back an Omarchy update", checked against Omarchy 4.6.1.
 - Every article ends with the weekly email signup form.
 - The terms say that New Jersey law applies and that disputes go to New Jersey courts.
 - The homepage lists the newest posts. Posts can use tables and an `updated` date, and the sitemap gives each post's last content change.
