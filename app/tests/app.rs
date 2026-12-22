@@ -167,6 +167,7 @@ async fn legal_pages_render_and_list_only_enabled_services(pool: PgPool) {
     }
     let (_, _, terms) = send(&app, get("/terms", None)).await;
     assert_eq!(terms.contains("billed in advance through Stripe"), cfg!(feature = "stripe"));
+    assert!(terms.contains("governed by the laws of the State of New Jersey, USA"));
     let (_, _, privacy) = send(&app, get("/privacy", None)).await;
     assert_eq!(privacy.contains("<strong>Mailgun</strong>"), cfg!(feature = "auth"));
     assert_eq!(privacy.contains("<strong>Google</strong>"), cfg!(feature = "google"));
@@ -478,6 +479,7 @@ async fn blog_renders_articles_metadata_and_rss(pool: PgPool) {
         assert!(article.contains(&format!("rel=\"canonical\" href=\"http://test.local{}\"", post.path)));
         assert!(article.contains("property=\"og:type\" content=\"article\""));
         assert!(article.contains(&post.body.into_string()));
+        assert_eq!(article.matches("class=\"dispatch-signup\"").count(), 1, "{}", post.path);
         assert!(rss.contains(&format!("<link>http://test.local{}</link>", post.path)));
     }
     for accept in ["text/html", "text/markdown"] {
