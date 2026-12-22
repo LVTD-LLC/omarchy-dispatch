@@ -11,7 +11,9 @@ pub const COMPANY_URL: &str = "https://lvtd.dev/";
 pub const CONTACT_EMAIL: &str = "rasul@lvtd.dev";
 /// Whose law governs the terms, e.g. "the State of Delaware, USA". The clause is left out
 /// until the owner chooses one; never publish a placeholder.
-pub const GOVERNING_LAW: Option<&str> = None;
+pub const GOVERNING_LAW: Option<&str> = Some("the State of New Jersey, USA");
+/// Where disputes are heard, shown with the governing law.
+pub const COURTS: &str = "the state or federal courts located in New Jersey";
 /// Change whenever the substance of either page changes.
 pub const UPDATED: &str = "December 22, 2026";
 /// Public legal pages, listed in the sitemap and IndexNow.
@@ -111,7 +113,7 @@ pub fn terms() -> Markup {
             }
             @if let Some(law) = GOVERNING_LAW {
                 h2 { "Governing law" }
-                p { "These terms are governed by the laws of " (law) ", without regard to conflict-of-law rules." }
+                p { "These terms are governed by the laws of " (law) ", without regard to conflict-of-law rules. Disputes go to " (COURTS) "." }
             }
         },
     )

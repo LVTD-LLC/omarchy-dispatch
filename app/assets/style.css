@@ -382,3 +382,9 @@ img.account-avatar { object-fit: cover; }
 .dispatch-latest h3 { font-size:19px; line-height:1.35; }
 .dispatch-latest h3 a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
 .dispatch-latest p { margin-top:6px; line-height:1.6; }
+
+/* Weekly email form after an article */
+.blog-signup { margin-top:48px; padding:clamp(1.2rem,4vw,2rem); background:#151624; color:#dedbea; border:1px solid #5e5c74; box-shadow:5px 5px 0 #a69aef; }
+.blog-signup p { line-height:1.6; }
+.blog-signup .dispatch-signup { max-width:none; margin:1.2rem 0 0; }
+.blog-signup small { color:#cfcbdb; }

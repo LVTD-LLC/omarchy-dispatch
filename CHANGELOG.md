@@ -3,6 +3,8 @@
 ## 2026-12-22
 
 - Published "How to change keybindings in Omarchy", checked against Omarchy 4.6.1.
+- Every article ends with the weekly email signup form.
+- The terms say that New Jersey law applies and that disputes go to New Jersey courts.
 - The homepage lists the newest posts. Posts can use tables and an `updated` date, and the sitemap gives each post's last content change.
 - Replaced the template placeholders on the About, Contact, Terms and Privacy pages with real details: who runs the site, a working email address, how to send corrections and what the newsletter stores.
 - Structured data now describes Omarchy Dispatch as a publication about Omarchy instead of a business software application.

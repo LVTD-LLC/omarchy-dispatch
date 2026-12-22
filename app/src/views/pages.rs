@@ -4,21 +4,28 @@ use maud::{Markup, html};
 #[cfg(feature = "auth")]
 use time::macros::format_description;
 
+/// The weekly email form, on the homepage and after every article. Use it once per page.
+pub fn signup() -> Markup {
+    html! {
+        form class="dispatch-signup" method="post" action="https://omarchy-dispatch-listmonk.cr.lvtd.dev/subscription/form" {
+            label for="dispatch-email" { "Get the weekly dispatch" }
+            div class="dispatch-fields" {
+                input id="dispatch-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required;
+                input type="hidden" name="l" value="48ec43bf-2850-4436-aac6-3ca925faeac9";
+                button type="submit" { "Subscribe" }
+            }
+            small { "One email a week. Confirm your address to join." }
+        }
+    }
+}
+
 /// `latest` is the newest published posts, listed under the cover.
 pub fn home(latest: Markup) -> Markup {
     html! {
         section class="dispatch-cover" {
             h1 { "Omarchy" br; em { "Dispatch" } }
             p class="lede" { "An independent weekly covering what people are building, customizing, and sharing with Omarchy." }
-            form class="dispatch-signup" method="post" action="https://omarchy-dispatch-listmonk.cr.lvtd.dev/subscription/form" {
-                label for="dispatch-email" { "Get the weekly dispatch" }
-                div class="dispatch-fields" {
-                    input id="dispatch-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required;
-                    input type="hidden" name="l" value="48ec43bf-2850-4436-aac6-3ca925faeac9";
-                    button type="submit" { "Subscribe" }
-                }
-                small { "One email a week. Confirm your address to join." }
-            }
+            (signup())
             div class="cta" {
                 a class="btn btn-primary btn-lg" href="/blog" { "Read the dispatch" }
                 a class="btn btn-lg" href="/blog/rss.xml" { "Follow via RSS" }

@@ -51,6 +51,10 @@ pub fn article(post: &Post) -> Markup {
                 p class="lede" { (post.description) }
             }
             div class="prose" { (&post.body) }
+            aside class="blog-signup" aria-label="Weekly email" {
+                p { "Omarchy Dispatch is an independent weekly about what people are building and customizing with Omarchy." }
+                (super::pages::signup())
+            }
             footer class="blog-end" {
                 a href="/blog" { "← All posts" }
                 a href="/blog/rss.xml" { "Subscribe via RSS" }
