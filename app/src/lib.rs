@@ -42,6 +42,7 @@ mod errors;
 pub mod jobs;
 #[cfg(feature = "mcp")]
 pub mod mcp;
+pub mod newsletter;
 #[cfg(feature = "api")]
 pub mod oauth_server;
 pub mod og;

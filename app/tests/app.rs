@@ -2832,3 +2832,31 @@ async fn rejected_passkey_assertions_leave_sessions_and_credential_state_unchang
         Some(2)
     );
 }
+
+#[sqlx::test(migrations = "../migrations")]
+async fn newsletter_pages_stay_on_this_site(pool: PgPool) {
+    let app = app(pool);
+    let (_, _, home) = send(&app, get("/", None)).await;
+    assert!(home.contains("action=\"/newsletter\"") && !home.contains("listmonk"));
+    let id = "8fbf77ff-bc4a-47d8-9dc3-86a50e73049c";
+    let confirm = format!("/newsletter/confirm/{id}");
+    for path in ["/newsletter", "/newsletter/check-inbox", &confirm, "/newsletter/confirmed"] {
+        let (status, headers, body) = send(&app, get(path, None)).await;
+        assert_eq!(status, StatusCode::OK, "{path}");
+        assert!(body.contains("noindex") && !body.contains("listmonk"), "{path}");
+        assert_eq!(headers[header::CACHE_CONTROL], "private, no-store");
+    }
+    let (_, _, body) = send(&app, get(&confirm, None)).await;
+    assert_eq!(body.matches(id).count(), 1, "only the form names the subscriber");
+    assert!(body.contains("name=\"referrer\" content=\"origin\"") && !body.contains("analytics.js"));
+    assert_eq!(send(&app, get("/newsletter/confirm/nope", None)).await.0, StatusCode::BAD_REQUEST);
+
+    let (status, _, body) = send(&app, form("/newsletter", "email=nope", None)).await;
+    assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(body.contains("Enter a valid email address.") && body.contains("value=\"nope\""));
+    let (status, headers, _) = send(&app, form("/newsletter", "email=a%40b.co&website=spam", None)).await;
+    assert_eq!(
+        (status, headers[header::LOCATION].to_str().unwrap()),
+        (StatusCode::SEE_OTHER, "/newsletter/check-inbox")
+    );
+}
