@@ -24,6 +24,23 @@ pub fn index(blog: &Blog) -> Markup {
     }
 }
 
+/// The newest posts, for the homepage.
+pub fn latest(blog: &Blog) -> Markup {
+    html! {
+        @if !blog.posts.is_empty() {
+            section class="dispatch-latest" aria-labelledby="latest" {
+                h2 id="latest" { "Latest" }
+                @for post in blog.posts.iter().take(3) {
+                    article {
+                        h3 { a href=(post.path) { (post.title) } }
+                        p class="muted" { (post.description) }
+                    }
+                }
+            }
+        }
+    }
+}
+
 pub fn article(post: &Post) -> Markup {
     html! {
         article class="page blog" {

@@ -26,6 +26,8 @@ struct FrontMatter {
     description: String,
     author: String,
     date: String,
+    /// Date of the last real content change, when it differs from `date`.
+    updated: Option<String>,
     #[serde(default)]
     draft: bool,
 }
@@ -36,6 +38,8 @@ pub struct Post {
     pub description: String,
     pub author: String,
     pub date: Date,
+    /// Last content change: `updated`, else `date`. Used by the sitemap and JSON-LD.
+    pub modified: Date,
     pub display_date: String,
     pub path: String,
     pub body: Markup,
@@ -94,12 +98,18 @@ fn parse(source: &str) -> Result<(FrontMatter, Post)> {
     let date = Date::parse(&meta.date, format_description!("[year]-[month]-[day]"))?;
     // RSS 2.0 dates use RFC 2822, which requires a year of at least 1900.
     ensure!(date.year() >= 1900, "date must be in 1900 or later");
+    let modified = match &meta.updated {
+        Some(updated) => Date::parse(updated, format_description!("[year]-[month]-[day]"))?,
+        None => date,
+    };
+    ensure!(modified >= date, "updated is earlier than date");
     let mut body = String::new();
-    let events = Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH).map(|event| match event {
-        // Articles are trusted repo content, but raw HTML isn't needed for writing.
-        Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
-        other => other,
-    });
+    let events =
+        Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TABLES).map(|event| match event {
+            // Articles are trusted repo content, but raw HTML isn't needed for writing.
+            Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
+            other => other,
+        });
     pulldown_cmark::html::push_html(&mut body, events);
     let post = Post {
         title: meta.title.clone(),
@@ -107,6 +117,7 @@ fn parse(source: &str) -> Result<(FrontMatter, Post)> {
         description: meta.description.clone(),
         author: meta.author.clone(),
         date,
+        modified,
         display_date: date.format(format_description!("[month repr:long] [day padding:none], [year]"))?,
         path: format!("/blog/{}", meta.slug),
         body: PreEscaped(body),
@@ -180,6 +191,17 @@ mod tests {
         assert!(rss.contains("A &lt;guide&gt; &amp; notes"));
         assert!(rss.contains("<link>https://example.com/blog/new</link>"));
         assert!(rss.contains("Tue, 06 Oct 2026 00:00:00 +0000"));
+    }
+
+    #[test]
+    fn updated_dates_and_tables_are_supported() {
+        let (_, text) = source("post", "2026-10-06", false);
+        assert_eq!(parse(&text).unwrap().1.modified.to_string(), "2026-10-06");
+        let updated = text.replace("draft =", "updated = \"2026-10-09\"\ndraft =");
+        assert_eq!(parse(&updated).unwrap().1.modified.to_string(), "2026-10-09");
+        assert!(parse(&updated.replace("2026-10-09", "2026-10-01")).is_err());
+        let table = format!("{text}\n| Key | Action |\n| --- | --- |\n| W | Close |\n");
+        assert!(parse(&table).unwrap().1.body.into_string().contains("<td>Close</td>"));
     }
 
     #[test]

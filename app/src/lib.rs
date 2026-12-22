@@ -209,9 +209,12 @@ pub fn build_configured(
     let blog = blog::Blog::load(&cfg.site_url).expect("blog content must be valid before serving");
     #[cfg(feature = "blog")]
     let blog_urls = maud::html! {
-        url { loc { (cfg.site_url.trim_end_matches('/')) "/blog" } }
+        url {
+            loc { (cfg.site_url.trim_end_matches('/')) "/blog" }
+            @if let Some(modified) = blog.posts.iter().map(|post| post.modified).max() { lastmod { (modified) } }
+        }
         @for post in &blog.posts {
-            url { loc { (cfg.site_url.trim_end_matches('/')) (post.path) } }
+            url { loc { (cfg.site_url.trim_end_matches('/')) (post.path) } lastmod { (post.modified) } }
         }
     };
     #[cfg(not(feature = "blog"))]

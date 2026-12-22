@@ -298,7 +298,8 @@ Write Markdown here, including links, lists, images, and fenced code blocks.
 
 The title becomes the H1; start body headings at H2. Slugs must be unique
 lowercase letters/digits separated by single hyphens. Keep published slugs
-stable. Quote dates as `YYYY-MM-DD`. Raw HTML is displayed as text.
+stable. Quote dates as `YYYY-MM-DD`. Raw HTML is displayed as text. When you change a
+published post, add `updated = "YYYY-MM-DD"`; the sitemap and structured data use it.
 
 Set `draft = false` to publish; omitting it also means published. Drafts are
 excluded from public pages, RSS, and the sitemap. Dates are metadata, not a
