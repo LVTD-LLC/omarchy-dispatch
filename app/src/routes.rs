@@ -65,6 +65,7 @@ pub fn router(state: SharedState) -> Router {
         .route("/healthz", get(healthz))
         .route("/assets/{*path}", get(assets::serve))
         .fallback(not_found);
+    let router = crate::newsletter::routes(router);
     #[cfg(feature = "auth")]
     let router = router
         .route("/sign-up", get(sign_up_page).post(sign_up))

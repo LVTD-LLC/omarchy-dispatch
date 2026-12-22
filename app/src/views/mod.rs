@@ -12,6 +12,7 @@ pub mod company;
 #[cfg(feature = "docs")]
 pub mod docs;
 pub mod legal;
+pub mod newsletter;
 #[cfg(feature = "api")]
 pub mod oauth_server;
 pub mod pages;
@@ -112,8 +113,13 @@ pub fn layout_with_metadata(
                 link rel="stylesheet" href=(state.asset_url("style.css"));
                 // Apply the saved theme before first paint to avoid a flash.
                 script { (PreEscaped(THEME_BOOT)) }
-                (analytics_script(state, page.user))
-                (sentry_script(state))
+                @if page.path == crate::newsletter::CONFIRM_PATH {
+                    // The address identifies a subscriber: keep it out of analytics, error reports and referrers.
+                    meta name="referrer" content="origin";
+                } @else {
+                    (analytics_script(state, page.user))
+                    (sentry_script(state))
+                }
             }
             body {
                 (navbar(state, &page))

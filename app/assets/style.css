@@ -388,3 +388,11 @@ img.account-avatar { object-fit: cover; }
 .blog-signup p { line-height:1.6; }
 .blog-signup .dispatch-signup { max-width:none; margin:1.2rem 0 0; }
 .blog-signup small { color:#cfcbdb; }
+
+/* Signup, inbox and confirmation pages */
+.dispatch-panel { max-width:640px; margin:clamp(2rem,8vw,5rem) auto; }
+.dispatch-panel h1 { font-size:clamp(1.8rem,5vw,2.4rem); margin-bottom:1rem; }
+.dispatch-panel p + p { margin-top:.8rem; }
+.dispatch-panel a { color:#a8ecc6; text-decoration:underline; text-underline-offset:3px; }
+.dispatch-panel .dispatch-fields { margin-top:1.4rem; }
+.dispatch-error { color:#ffb4a8; font-weight:700; }

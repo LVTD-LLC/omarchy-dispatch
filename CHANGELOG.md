@@ -2,6 +2,7 @@
 
 ## 2026-12-22
 
+- Signing up for the weekly email and confirming the address now happen on this site instead of on Listmonk's pages.
 - Published "How to change keybindings in Omarchy", checked against Omarchy 4.6.1.
 - Published "How to roll back an Omarchy update", checked against Omarchy 4.6.1.
 - Every article ends with the weekly email signup form.
