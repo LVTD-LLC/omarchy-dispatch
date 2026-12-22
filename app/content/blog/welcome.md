@@ -12,6 +12,6 @@ A screenshot shows how someone’s desktop looks. We’re interested in how they
 
 Omarchy Dispatch will collect those projects alongside useful posts and conversations from the community. Each issue will link back to the original builders so you can try what they made.
 
-If you want to start customizing, here is [how to change keybindings in Omarchy](/blog/omarchy-change-keybindings). If an update breaks something, here is [how to roll it back](/blog/omarchy-rollback-update).
+If you want to start customizing, here is [how to change keybindings in Omarchy](/blog/omarchy-change-keybindings). If an update breaks something, here is [how to roll it back](/blog/omarchy-rollback-update). And if your laptop stays on with the lid closed, here is [how Omarchy decides when to suspend](/blog/omarchy-suspend-on-lid-close).
 
 [Follow the dispatch via RSS](/blog/rss.xml).

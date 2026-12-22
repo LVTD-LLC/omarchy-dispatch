@@ -104,12 +104,13 @@ fn parse(source: &str) -> Result<(FrontMatter, Post)> {
     };
     ensure!(modified >= date, "updated is earlier than date");
     let mut body = String::new();
-    let events =
-        Parser::new_ext(markdown, Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TABLES).map(|event| match event {
-            // Articles are trusted repo content, but raw HTML isn't needed for writing.
-            Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
-            other => other,
-        });
+    // Heading attributes let a post link to its own sections: `## Undo it {#undo}`.
+    let options = Options::ENABLE_STRIKETHROUGH | Options::ENABLE_TABLES | Options::ENABLE_HEADING_ATTRIBUTES;
+    let events = Parser::new_ext(markdown, options).map(|event| match event {
+        // Articles are trusted repo content, but raw HTML isn't needed for writing.
+        Event::Html(text) | Event::InlineHtml(text) => Event::Text(text),
+        other => other,
+    });
     pulldown_cmark::html::push_html(&mut body, events);
     let post = Post {
         title: meta.title.clone(),
@@ -165,6 +166,24 @@ mod tests {
     #[test]
     fn embedded_posts_are_valid() {
         Blog::load("https://example.com").unwrap();
+    }
+
+    /// A post's links to its own sections, and to sections of other posts, must land somewhere.
+    #[test]
+    fn section_links_have_a_target() {
+        let blog = Blog::load("https://example.com").unwrap();
+        for post in &blog.posts {
+            for href in post.body.0.split("href=\"").skip(1).filter_map(|rest| rest.split('"').next()) {
+                let Some((path, id)) = href.split_once('#') else { continue };
+                let path = if path.is_empty() { &post.path } else { path };
+                if !path.starts_with("/blog/") {
+                    continue;
+                }
+                let target =
+                    blog.posts.iter().find(|p| p.path == path).unwrap_or_else(|| panic!("{href} in {}", post.slug));
+                assert!(target.body.0.contains(&format!("id=\"{id}\"")), "{href} in {}", post.slug);
+            }
+        }
     }
 
     #[test]

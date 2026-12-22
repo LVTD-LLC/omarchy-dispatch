@@ -136,7 +136,7 @@ An update carries on even when its snapshot fails. One [confirmed cause](https:/
 omarchy snapshot create
 ```
 
-Go ahead when it says "Snapshots can be selected during boot."
+Go ahead when it says "Snapshots can be selected during boot." On a laptop, leave the lid open until the update finishes, because [closing it can suspend the computer partway through](/blog/omarchy-suspend-on-lid-close#keep-the-lid-open-during-an-update).
 
 If it says "No Snapper configs found" instead, run `sudo snapper list-configs` before you follow its advice. When `root` is in that list, your setup is fine and the password step failed. The suggested command would [overwrite your snapshot settings](https://github.com/omacom/omarchy/issues/10421).
 
