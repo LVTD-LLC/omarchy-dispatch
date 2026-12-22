@@ -374,3 +374,11 @@ img.account-avatar { object-fit: cover; }
   src:url("fonts/space-grotesk.woff2") format("woff2");
 }
 .brand, h1, h2, .dispatch-cover h1 { font-family:"Space Grotesk",var(--font); }
+
+/* Newest posts under the homepage cover */
+.dispatch-latest { max-width:720px; margin:2rem 0 clamp(2rem,5vw,4rem); }
+.dispatch-latest h2 { font-size:26px; }
+.dispatch-latest article { border-top:1px solid var(--border); margin-top:18px; padding-top:18px; }
+.dispatch-latest h3 { font-size:19px; line-height:1.35; }
+.dispatch-latest h3 a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.dispatch-latest p { margin-top:6px; line-height:1.6; }

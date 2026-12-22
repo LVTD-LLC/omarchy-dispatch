@@ -4,7 +4,8 @@ use maud::{Markup, html};
 #[cfg(feature = "auth")]
 use time::macros::format_description;
 
-pub fn home() -> Markup {
+/// `latest` is the newest published posts, listed under the cover.
+pub fn home(latest: Markup) -> Markup {
     html! {
         section class="dispatch-cover" {
             h1 { "Omarchy" br; em { "Dispatch" } }
@@ -23,6 +24,7 @@ pub fn home() -> Markup {
                 a class="btn btn-lg" href="/blog/rss.xml" { "Follow via RSS" }
             }
         }
+        (latest)
     }
 }
 
@@ -209,7 +211,7 @@ mod tests {
     fn homepage_content_and_headings_are_readable_without_javascript() {
         // This fragment is the homepage's main content, rendered without scripts.
         // Inspect Maud's generated tags and text without adding a parser dependency.
-        let html = home().into_string();
+        let html = home(html! {}).into_string();
         let mut previous = 0;
         let mut h1_count = 0;
         for element in html.split('<').skip(1) {

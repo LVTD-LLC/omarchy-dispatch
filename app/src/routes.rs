@@ -185,7 +185,11 @@ fn public_page(
 // ---------------------------------------------------------------------------
 
 fn home(state: &SharedState, user: Option<&User>) -> Markup {
-    let page = Page { title: views::HOME_TITLE, path: "/", user, body: views::pages::home() };
+    #[cfg(feature = "blog")]
+    let latest = views::blog::latest(&state.blog);
+    #[cfg(not(feature = "blog"))]
+    let latest = maud::html! {};
+    let page = Page { title: views::HOME_TITLE, path: "/", user, body: views::pages::home(latest) };
     views::layout(state, page)
 }
 
