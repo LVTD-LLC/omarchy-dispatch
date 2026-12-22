@@ -6,7 +6,7 @@
 - Published "How to change keybindings in Omarchy", checked against Omarchy 4.6.1.
 - Published "How to roll back an Omarchy update", checked against Omarchy 4.6.1.
 - Published "Omarchy laptop lid: when it suspends and how to change it", checked against Omarchy 4.6.1 and systemd 262.2.
-- Posts can give a heading an ID, so a post can link to its own sections.
+- Posts can give a heading an ID, so a post can link to its own sections. The fixed header no longer covers the heading you jump to.
 - Every article ends with the weekly email signup form.
 - The terms say that New Jersey law applies and that disputes go to New Jersey courts.
 - The homepage lists the newest posts. Posts can use tables and an `updated` date, and the sitemap gives each post's last content change.
