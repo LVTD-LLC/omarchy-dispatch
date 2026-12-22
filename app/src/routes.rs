@@ -257,7 +257,7 @@ async fn sitemap(State(state): State<SharedState>) -> Result<Response, AppError>
 
 #[cfg(feature = "blog")]
 fn blog_index(state: &SharedState, user: Option<&User>) -> Markup {
-    let page = Page { title: "Latest articles", path: "/blog", user, body: views::blog::index(&state.blog) };
+    let page = Page { title: crate::blog::TITLE, path: "/blog", user, body: views::blog::index(&state.blog) };
     views::layout_with_metadata(state, page, Some(crate::blog::DESCRIPTION), None)
 }
 

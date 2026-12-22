@@ -195,10 +195,10 @@ async fn company_pages_expose_contact_and_public_metadata(pool: PgPool) {
     }
     let (_, _, about) = send(&app, get("/about", None)).await;
     assert!(about.contains(app::views::company::FOUNDER));
-    assert_eq!(about.contains("cancel any time from the billing page"), cfg!(feature = "stripe"));
+    assert!(about.contains("independent publication") && about.contains("https://omarchy.org/"));
     let (_, _, contact) = send(&app, get("/contact", None)).await;
     assert_eq!(contact.contains("Account help."), cfg!(feature = "auth"));
-    assert_eq!(contact.contains("Billing and refunds."), cfg!(feature = "stripe"));
+    assert!(!contact.contains("Billing and refunds."), "the publication sells nothing");
 }
 
 #[sqlx::test(migrations = "../migrations")]
@@ -2422,27 +2422,34 @@ async fn public_pages_have_linked_json_ld_and_private_pages_do_not(pool: PgPool)
         assert_eq!(data[0]["@context"], "https://schema.org");
         assert_eq!(graph.len(), 3);
         let product = &graph[0];
-        assert_eq!(product["@type"], "SoftwareApplication");
+        assert_eq!(product["@type"], "Organization", "a publication, not an application");
+        assert!(!body.contains("SoftwareApplication"), "{path}");
+        // Template prompts such as "[your name]" must never reach readers again.
+        for placeholder in ["mailto:you@example.com", "[your ", "[city", "[date]", "[two ", "[Two ", "[The "] {
+            assert!(!body.contains(placeholder), "{path} still shows {placeholder}");
+        }
         assert_eq!(product["name"], app::views::SITE_NAME);
         assert_eq!(product["description"], app::views::SITE_DESCRIPTION);
         assert_eq!(product["url"], "http://test.local/");
-        assert_eq!(product["@id"], "http://test.local/#product");
+        assert_eq!(product["@id"], "http://test.local/#publisher");
         assert!(product.get("offers").is_none());
         assert!(product.get("sameAs").is_none());
-        assert!(product.get("publisher").is_none());
+        assert_eq!(product["parentOrganization"]["name"], app::views::legal::COMPANY);
         assert_eq!(graph[1]["@type"], "WebSite");
+        assert_eq!(graph[1]["publisher"]["@id"], product["@id"]);
+        assert_eq!(graph[1]["about"]["name"], "Omarchy");
         assert_eq!(graph[1]["@id"], "http://test.local/#website");
         assert_eq!(graph[1]["url"], "http://test.local/");
         assert_eq!(graph[2]["url"], format!("http://test.local{path}"));
         assert_eq!(graph[2]["@id"], format!("http://test.local{path}#page"));
-        assert_eq!(graph[2]["about"]["@id"], product["@id"]);
+        assert_eq!(graph[2]["publisher"]["@id"], product["@id"]);
         assert_eq!(graph[2]["isPartOf"]["@id"], graph[1]["@id"]);
         assert!(!graph[2]["name"].as_str().unwrap().is_empty());
         assert!(!graph[2]["description"].as_str().unwrap().is_empty());
         assert_eq!(graph[2]["inLanguage"], "en");
         if path == "/" {
             assert_eq!(graph[2]["@type"], "WebPage");
-            assert_eq!(graph[2]["mainEntity"]["@id"], product["@id"]);
+            assert!(graph[2].get("mainEntity").is_none());
         }
         if path == "/blog" {
             assert_eq!(graph[2]["@type"], "Blog");

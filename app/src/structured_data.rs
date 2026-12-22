@@ -13,11 +13,13 @@ fn script(value: Value) -> Markup {
 
 pub fn build(state: &AppState) -> HashMap<String, Markup> {
     let origin = state.cfg.site_url.trim_end_matches('/');
-    let identity = identity(origin);
+    let publisher = publisher(origin);
+    let publisher_id = json!({"@id": format!("{origin}/#publisher")});
     let website = json!({
         "@type": "WebSite", "@id": format!("{origin}/#website"),
         "name": views::SITE_NAME, "description": views::SITE_DESCRIPTION,
-        "url": format!("{origin}/"), "about": {"@id": format!("{origin}/#product")}
+        "url": format!("{origin}/"), "inLanguage": "en", "publisher": publisher_id,
+        "about": {"@type": "Thing", "name": "Omarchy", "url": "https://omarchy.org/"}
     });
     let mut pages = HashMap::new();
     let mut add = |path: &str, kind: &str, title: &str, description: &str, extra: Value| {
@@ -26,35 +28,27 @@ pub fn build(state: &AppState) -> HashMap<String, Markup> {
             "@type": kind, "@id": format!("{url}#page"),
             "name": title, "description": description, "url": url,
             "isPartOf": {"@id": format!("{origin}/#website")},
-            "about": {"@id": format!("{origin}/#product")}, "inLanguage": "en"
+            "publisher": publisher_id, "inLanguage": "en"
         });
         page.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
         pages.insert(
             path.to_string(),
             script(json!({
-                "@context": "https://schema.org", "@graph": [identity, website, page]
+                "@context": "https://schema.org", "@graph": [publisher, website, page]
             })),
         );
     };
-    add(
-        "/",
-        "WebPage",
-        views::SITE_NAME,
-        views::SITE_DESCRIPTION,
-        json!({"mainEntity": {"@id": format!("{origin}/#product")}}),
-    );
+    add("/", "WebPage", views::SITE_NAME, views::SITE_DESCRIPTION, json!({}));
     for &(path, title, description) in views::legal::PAGES {
         add(path, "WebPage", title, description, json!({}));
     }
-    let organization = json!({"@type": "Organization", "name": views::legal::COMPANY,
-        "email": views::legal::CONTACT_EMAIL, "founder": {"@type": "Person", "name": views::company::FOUNDER}});
     for &(path, title, description) in views::company::PAGES {
         let kind = if path == "/about" { "AboutPage" } else { "ContactPage" };
-        add(path, kind, title, description, json!({"mainEntity": organization}));
+        add(path, kind, title, description, json!({"mainEntity": publisher_id}));
     }
     #[cfg(feature = "blog")]
     {
-        add("/blog", "Blog", "Blog", crate::blog::DESCRIPTION, json!({}));
+        add("/blog", "Blog", crate::blog::TITLE, crate::blog::DESCRIPTION, json!({}));
         for post in &state.blog.posts {
             add(
                 &post.path,
@@ -63,7 +57,7 @@ pub fn build(state: &AppState) -> HashMap<String, Markup> {
                 &post.description,
                 json!({
                     "headline": post.title, "datePublished": post.date.to_string(),
-                    "author": {"name": post.author},
+                    "author": author(&post.author, origin),
                     "mainEntityOfPage": format!("{origin}{}", post.path),
                     "image": format!("{origin}/og{}.png", post.path)
                 }),
@@ -77,14 +71,24 @@ pub fn build(state: &AppState) -> HashMap<String, Markup> {
     pages
 }
 
-/// Customize this identity to match your product and visible landing-page copy.
-/// Add only real offers and official sameAs profiles; never invent prices or ratings.
-fn identity(origin: &str) -> Value {
+/// Posts are signed by the publication or by a named person.
+#[cfg(feature = "blog")]
+fn author(name: &str, origin: &str) -> Value {
+    if name == views::SITE_NAME {
+        json!({"@type": "Organization", "@id": format!("{origin}/#publisher"), "name": name})
+    } else {
+        json!({"@type": "Person", "name": name})
+    }
+}
+
+/// The publication itself. Omarchy is only the subject: never describe the site as the
+/// distribution's official home, and add only real `sameAs` profiles.
+fn publisher(origin: &str) -> Value {
     json!({
-        "@type": "SoftwareApplication", "@id": format!("{origin}/#product"),
+        "@type": "Organization", "@id": format!("{origin}/#publisher"),
         "name": views::SITE_NAME, "description": views::SITE_DESCRIPTION,
-        "url": format!("{origin}/"), "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web browser"
+        "url": format!("{origin}/"), "email": views::legal::CONTACT_EMAIL,
+        "parentOrganization": {"@type": "Organization", "name": views::legal::COMPANY, "url": views::legal::COMPANY_URL}
     })
 }
 

@@ -644,20 +644,17 @@ every public page's metadata and fetches its actual image.
 
 ## Structured data
 
-Public pages emit JSON-LD in their initial HTML: a `SoftwareApplication` identity,
+Public pages emit JSON-LD in their initial HTML: the publication as an `Organization`,
 `WebSite`, and page metadata (`BlogPosting` for posts and `TechArticle` for guides).
 The JSON is rendered at startup, with no browser script or per-request serialization.
 Only published content is included; private pages and errors have no JSON-LD.
 
 Set `SITE_URL` to your public origin and customize `SITE_NAME` and `SITE_DESCRIPTION`
 in `app/src/views/mod.rs` alongside your landing-page copy. The generator sets the
-name for you. Edit `identity` in `app/src/structured_data.rs` to add actual `offers`
-(price, currency and purchase URL) and official `sameAs` profile URLs. If your site
-represents a company or person instead of software, change its `@type` to
-`Organization`, `LocalBusiness`, or `Person` and replace the software-specific fields.
-Blog author names come from front matter; add an explicit `Person` or `Organization`
-type and profile URL when you know which applies. No prices, ratings, company details
-or social profiles are fabricated by the template.
+name for you. `publisher` in `app/src/structured_data.rs` describes the publication;
+add only official `sameAs` profile URLs. Omarchy is listed as the site's subject, never
+as its owner. Posts signed "Omarchy Dispatch" get an `Organization` author and any other
+name in the front matter becomes a `Person`.
 
 ### Markdown for agents
 
