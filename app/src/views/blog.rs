@@ -5,8 +5,7 @@ pub fn index(blog: &Blog) -> Markup {
     html! {
         section class="page blog" {
             header class="blog-heading" {
-                p class="eyebrow" { (super::SITE_NAME) " blog" }
-                h1 { "News and updates" }
+                h1 { (crate::blog::TITLE) }
                 p class="lede" { (crate::blog::DESCRIPTION) }
                 a class="blog-feed" href="/blog/rss.xml" { "Subscribe via RSS" }
             }

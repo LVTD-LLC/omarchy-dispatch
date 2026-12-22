@@ -75,8 +75,8 @@ pub fn load(
         {
             pages.push(Page {
                 path: "/blog".into(),
-                label: "Blog".into(),
-                title: "Latest articles".into(),
+                label: "Guides and notes".into(),
+                title: crate::blog::TITLE.into(),
                 description: crate::blog::DESCRIPTION.into(),
             });
             pages.extend(blog.posts.iter().map(|post| Page {

@@ -8,20 +8,20 @@ use super::legal::{COMPANY, CONTACT_EMAIL};
 use maud::{Markup, html};
 
 /// The person or team behind the product, named on the About page and in structured data.
-pub const FOUNDER: &str = "[your name]";
+pub const FOUNDER: &str = "Rasul Kireev";
 /// Where the business is based, e.g. "Austin, Texas, USA".
-pub const LOCATION: &str = "[city, country]";
+pub const LOCATION: &str = "the United States";
 /// Public company pages, listed in the sitemap and IndexNow.
 pub const PAGES: &[(&str, &str, &str)] = &[
     (
         "/about",
         "About",
-        "Learn who builds and runs this service, why it exists, who it is for and how we treat our customers.",
+        "Who runs Omarchy Dispatch, an independent publication about the Omarchy Linux distribution, and how to send a correction.",
     ),
     (
         "/contact",
         "Contact",
-        "Contact us by email for questions, account help, billing, privacy requests, security reports and partnerships.",
+        "Email Omarchy Dispatch with a project to cover, a correction, a privacy request or a security report.",
     ),
 ];
 pub const PATHS: [&str; 2] = [PAGES[0].0, PAGES[1].0];
@@ -35,34 +35,28 @@ pub fn about() -> Markup {
         section class="page legal" {
             h1 { "About " (SITE_NAME) }
             div class="prose" {
-                p { (super::SITE_DESCRIPTION) }
-                h2 { "Who we are" }
                 p {
-                    (SITE_NAME) " is built and run by " (FOUNDER) " at " (COMPANY) ", based in " (LOCATION) ". "
-                    "[Two or three sentences about your background and why you are the right person to solve this problem.]"
+                    (SITE_NAME) " is an independent publication about Omarchy, the Linux distribution created by David "
+                    "Heinemeier Hansson. It covers what people build, customize and share with it."
                 }
-                h2 { "Why it exists" }
+                h2 { "Who runs it" }
                 p {
-                    "[The problem you kept running into, what people did about it before, and what " (SITE_NAME)
-                    " does differently. Concrete details and real numbers are more convincing than adjectives.]"
+                    (FOUNDER) " runs " (SITE_NAME) ". It is published by " (COMPANY) ", a software company in " (LOCATION) "."
                 }
-                h2 { "Who it is for" }
                 p {
-                    "[The people or businesses " (SITE_NAME) " serves best, and the situations where it is not a good fit.]"
+                    "We are not part of the Omarchy project or 37signals, and neither of them endorses this site. For the "
+                    "official site, manual and downloads, go to " a href="https://omarchy.org/" { "omarchy.org" } "."
                 }
-                h2 { "How we work" }
+                h2 { "What you will find here" }
                 ul {
-                    @if cfg!(feature = "stripe") {
-                        li { "Clear pricing: cancel any time from the billing page, and email us about refunds." }
-                    }
-                    @if cfg!(feature = "auth") {
-                        li { "Your account is yours: change your details or delete your account from settings whenever you like." }
-                    }
-                    li { "We collect only the personal data we need and never sell it. See the " a href="/privacy" { "privacy policy" } "." }
-                    li { "A real person reads and answers every message." }
+                    li { "Community projects, desktop setups and tools, with links to the people who made them." }
+                    li { "Guides to using and customizing Omarchy that name the version they were checked against." }
                 }
-                h2 { "Get in touch" }
-                p { "Email " (email_link()) " or see the " a href="/contact" { "contact page" } "." }
+                h2 { "Corrections" }
+                p {
+                    "Omarchy changes quickly, so some details will go out of date. If you spot a mistake, or we covered your "
+                    "work and something is wrong or missing credit, email " (email_link()) "."
+                }
             }
         }
     }
@@ -74,28 +68,24 @@ pub fn contact() -> Markup {
             h1 { "Contact " (SITE_NAME) }
             div class="prose" {
                 p {
-                    (SITE_NAME) " is run by " (COMPANY) " in " (LOCATION) ". The best way to reach us is email: "
-                    (email_link()) ". A real person reads every message, and we aim to reply within "
-                    "[two business days]."
+                    (SITE_NAME) " is published by " (COMPANY) " in " (LOCATION) ". The best way to reach us is email: "
+                    (email_link()) "."
                 }
                 h2 { "What to email us about" }
                 ul {
                     li {
-                        strong { "Questions. " }
-                        "Whether " (SITE_NAME) " fits what you need, how it works, or anything the site does not answer."
+                        strong { "Something to cover. " }
+                        "A theme, plugin, tool, setup or write-up you made or found. Please include a link to the original."
+                    }
+                    li {
+                        strong { "Corrections and credit. " }
+                        "Tell us which page is wrong and, if you can, where the right answer is documented."
                     }
                     @if cfg!(feature = "auth") {
                         li {
                             strong { "Account help. " }
                             "Trouble signing in, verifying your email or using a feature. Write from the address on your "
                             "account so we can find it quickly."
-                        }
-                    }
-                    @if cfg!(feature = "stripe") {
-                        li {
-                            strong { "Billing and refunds. " }
-                            "Questions about a charge, an invoice or a refund. You can manage or cancel your plan yourself "
-                            "from the billing page."
                         }
                     }
                     li {
@@ -108,7 +98,7 @@ pub fn contact() -> Markup {
                         "If you find a vulnerability, email the details privately and we will work with you on a fix "
                         "before anything is disclosed."
                     }
-                    li { strong { "Partnerships and press. " } "Integrations, interviews and anything else." }
+                    li { strong { "Anything else. " } "Questions about the site, the newsletter or the feed." }
                 }
                 h2 { "Policies" }
                 p {

@@ -9,7 +9,9 @@ use serde::Deserialize;
 use std::collections::HashSet;
 use time::{Date, format_description::well_known::Rfc2822, macros::format_description};
 
-pub const DESCRIPTION: &str = "News, updates, and stories from our team.";
+pub const TITLE: &str = "Omarchy guides and community notes";
+pub const DESCRIPTION: &str =
+    "Guides to customizing Omarchy, plus the setups, themes and tools people in the community are making.";
 
 #[derive(Embed)]
 #[folder = "content/blog/"]
@@ -117,7 +119,7 @@ fn feed(posts: &[Post], site_url: &str) -> String {
     let xml = html! {
         rss version="2.0" {
             channel {
-                title { (crate::views::SITE_NAME) " Blog" }
+                title { (crate::views::SITE_NAME) }
                 link { (origin) "/blog" }
                 description { (DESCRIPTION) }
                 language { "en" }

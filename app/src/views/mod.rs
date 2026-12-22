@@ -106,7 +106,7 @@ pub fn layout_with_metadata(
                     meta property="article:published_time" content={ (date) "T00:00:00Z" };
                 }
                 @if cfg!(feature = "blog") {
-                    link rel="alternate" type="application/rss+xml" title={ (SITE_NAME) " Blog" } href="/blog/rss.xml";
+                    link rel="alternate" type="application/rss+xml" title=(SITE_NAME) href="/blog/rss.xml";
                 }
                 link rel="icon" href=(state.asset_url("favicon.svg")) type="image/svg+xml";
                 link rel="stylesheet" href=(state.asset_url("style.css"));
