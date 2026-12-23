@@ -4,6 +4,7 @@ slug = "omarchy-change-keybindings"
 description = "Add, replace or remove Omarchy shortcuts in bindings.lua, see which keys are still free, and fix shortcuts that stopped working or do two things."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
+updated = "2026-12-23"
 draft = false
 +++
 
@@ -22,7 +23,7 @@ hl.unbind("SUPER + SHIFT + X")
 
 Save the file and Hyprland, the window manager Omarchy uses, reloads it. Press `Super + K` to see the result in the list of shortcuts.
 
-This guide was checked against the source of Omarchy 4.6.1 and Hyprland 0.57.2. If a tutorial tells you to edit `bindings.conf`, it was written for an older version.
+This guide was checked against the source of Omarchy 4.6.2 and Hyprland 0.57.2. If a tutorial tells you to edit `bindings.conf`, it was written for an older version.
 
 ## Use rebind when the key is already taken
 
@@ -38,7 +39,7 @@ omarchy menu keybindings --print
 
 ## Which letters are free
 
-We loaded Omarchy 4.6.1's own shortcut files and listed the letters that nothing uses. This is for the standard edition; the China edition has different app shortcuts.
+We loaded Omarchy 4.6.2's own shortcut files and listed the letters that nothing uses. This is for the standard edition; the China edition has different app shortcuts.
 
 | Hold | Free letters |
 | --- | --- |
@@ -142,6 +143,6 @@ It saves your version next to the new one, with `.bak` and a number at the end o
 
 ## How we checked this
 
-We ran the examples through Omarchy 4.6.1's own shortcut files in a small test script that follows Hyprland 0.57.2's rules for adding and removing shortcuts. We did not press the keys on a running desktop. The Caps Lock options come from the [Hyprland wiki](https://wiki.hypr.land/configuring/core/binds/) and the standard Linux keyboard list, and the [Omarchy hotkeys page](https://omarchy.org/manual/hotkeys/) has every default.
+We ran the examples through Omarchy 4.6.2's own shortcut files in a small test script that follows Hyprland 0.57.2's rules for adding and removing shortcuts. We did not press the keys on a running desktop. The Caps Lock options come from the [Hyprland wiki](https://wiki.hypr.land/configuring/core/binds/) and the standard Linux keyboard list, and the [Omarchy hotkeys page](https://omarchy.org/manual/hotkeys/) has every default.
 
 Found a mistake, or a shortcut worth sharing? [Tell us](/contact).
