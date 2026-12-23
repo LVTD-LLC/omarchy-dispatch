@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23
+
+- Rechecked the keybindings, rollback and laptop lid guides against Omarchy 4.6.2. The lid guide now says that 4.6.2 fixes the bug that kept a closed laptop awake after you unplug it.
+
 ## 2026-12-22
 
 - Signing up for the weekly email and confirming the address now happen on this site instead of on Listmonk's pages.
