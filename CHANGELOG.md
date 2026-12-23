@@ -3,6 +3,7 @@
 ## 2026-12-23
 
 - Rechecked the keybindings, rollback and laptop lid guides against Omarchy 4.6.2. The lid guide now says that 4.6.2 fixes the bug that kept a closed laptop awake after you unplug it.
+- Published "How to remove preinstalled apps from Omarchy", checked against Omarchy 4.6.2.
 
 ## 2026-12-22
 

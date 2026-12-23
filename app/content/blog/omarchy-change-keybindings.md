@@ -55,7 +55,7 @@ If you don't use the shortcuts for the apps Omarchy comes with, you can drop the
 omarchy_preinstalled_bindings = false
 ```
 
-The apps stay installed. On `Super + Shift`, only B, F, I, N and T are then taken.
+The apps stay installed. On `Super + Shift`, only B, F, I, N and T are then taken. To uninstall them as well, see [how to remove preinstalled apps](/blog/omarchy-remove-preinstalled-apps).
 
 ## Open an app, a website or a terminal program
 
