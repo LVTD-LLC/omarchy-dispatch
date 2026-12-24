@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24
+
+- Published "Omarchy scaling: fix apps that are too big, too small or blurry", checked against Omarchy 4.6.3.
+
 ## 2026-12-23
 
 - Rechecked the keybindings, rollback and laptop lid guides against Omarchy 4.6.2. The lid guide now says that 4.6.2 fixes the bug that kept a closed laptop awake after you unplug it.
