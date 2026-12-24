@@ -62,7 +62,7 @@ busctl get-property org.freedesktop.login1 \
 
 It should print `s "suspend"`. If it still says `ignore`, restart the computer and check again.
 
-With an external display connected, the laptop still stays awake when you close it. But if that display drops out for a moment, the laptop can now suspend. If you use a dock with the lid closed, keep Omarchy's default.
+With an external display connected, the laptop still stays awake when you close it. But if that display drops out for a moment, the laptop can now suspend. If you use a dock with the lid closed, keep Omarchy's default. If apps look too big or too small on that display, here is [how to fix their scale](/blog/omarchy-scaling).
 
 To undo the change, delete your file and reload:
 
