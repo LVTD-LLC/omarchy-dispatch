@@ -4,7 +4,7 @@ slug = "omarchy-rollback-update"
 description = "Boot the snapshot from before a bad Omarchy update, restore it, and avoid two problems that follow: lost Docker data and skipped migrations."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-23"
+updated = "2026-12-24"
 draft = false
 +++
 
@@ -18,7 +18,7 @@ omarchy-boot-backend
 
 If the computer no longer starts, try both keys: hold `Space` for systemd-boot, or press any key as Limine appears.
 
-This guide was checked against the source of Omarchy 4.6.2.
+This guide was checked against the source of Omarchy 4.6.3.
 
 ## Before you restore
 
@@ -88,7 +88,7 @@ Do this before your next update, or parts of it will be skipped.
 
 An Omarchy update also runs migrations, small scripts that change your system to match the new version. Omarchy records the finished ones in your home folder, which a restore doesn't touch.
 
-After a restore, the changes are gone but the records say they were made. The next update skips them without a warning. One person [ended up with 131 skipped migrations](https://github.com/omacom/omarchy/issues/9828) and several new apps missing. A [fix is in review](https://github.com/omacom/omarchy/pull/21021), but it isn't in 4.6.2.
+After a restore, the changes are gone but the records say they were made. The next update skips them without a warning. One person [ended up with 131 skipped migrations](https://github.com/omacom/omarchy/issues/9828) and several new apps missing. A [fix is in review](https://github.com/omacom/omarchy/pull/21021), but it isn't in 4.6.3.
 
 Until then, move the outdated records away before you update again. First list the ones made after your snapshot. Use the date and time of the snapshot you restored, which `omarchy snapshot list` shows:
 
@@ -143,6 +143,6 @@ If it says "No Snapper configs found" instead, run `sudo snapper list-configs` b
 
 ## How we checked this
 
-We read the 4.6.2 scripts that create, start and restore snapshots, and the project's own [snapshot manual](https://omarchy.org/manual/system-snapshots/). We ran the steps for moving migration records against Omarchy's real migration script, using test files. We did not restore a snapshot on a real computer.
+We read the 4.6.3 scripts that create, start and restore snapshots, and the project's own [snapshot manual](https://omarchy.org/manual/system-snapshots/). We ran the steps for moving migration records against Omarchy's real migration script, using test files. We did not restore a snapshot on a real computer.
 
 Found a mistake, or a rollback that went differently? [Tell us](/contact).

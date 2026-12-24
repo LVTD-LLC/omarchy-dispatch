@@ -2,6 +2,8 @@
 
 ## 2026-12-24
 
+- Published "Omarchy external monitor not working: how to fix it", checked against Omarchy 4.6.3 and Hyprland 0.57.2.
+- Rechecked the keybindings, rollback, laptop lid and app removal guides against Omarchy 4.6.3. Nothing they describe has changed.
 - Published "Omarchy scaling: fix apps that are too big, too small or blurry", checked against Omarchy 4.6.3.
 
 ## 2026-12-23
