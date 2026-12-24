@@ -230,6 +230,6 @@ Guides for Omarchy 4.0 to 4.5 mention a line that starts with `local omarchy_gdk
 
 We ran Omarchy 4.6.3's own scaling code with a stand-in for Hyprland, which gave us the `GDK_SCALE` and panel tables. We ran the text size command and the Steam and Spotify file changes in a test folder, using the launcher files from the packages. The percentages are the result of that rounding, not measurements of windows.
 
-We did not run Omarchy on a real screen. Clicking the scale and logging in again comes from reading the code. Where someone reported that a fix worked on their computer, we link to the report. The [monitors page of the manual](https://omarchy.org/manual/monitors/) covers arranging screens, brightness and mirroring. If your laptop shuts off or stays on when you close it at a desk, see [how the lid works](/blog/omarchy-suspend-on-lid-close).
+We did not run Omarchy on a real screen. Clicking the scale and logging in again comes from reading the code. Where someone reported that a fix worked on their computer, we link to the report. The [monitors page of the manual](https://omarchy.org/manual/monitors/) covers arranging screens, brightness and mirroring. If a second screen shows nothing at all, start with [our guide to external monitors](/blog/omarchy-external-monitor-not-working). If your laptop shuts off or stays on when you close it at a desk, see [how the lid works](/blog/omarchy-suspend-on-lid-close).
 
 Is an app still the wrong size? [Tell us which one, and your screen's resolution and scale](/contact).

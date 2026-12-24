@@ -4,6 +4,7 @@ slug = "omarchy-remove-preinstalled-apps"
 description = "Remove Preinstalls clears 13 apps and 14 web apps from Omarchy, plus any web apps you added. See what goes, what stays and how to remove the rest."
 author = "Omarchy Dispatch"
 date = "2026-12-23"
+updated = "2026-12-24"
 draft = false
 +++
 
@@ -13,7 +14,7 @@ On a new computer, that's all you need. If you have used Omarchy for a while, [b
 
 It also leaves some large apps behind, including Chrome and an AI coding agent. The steps for those are [below](#remove-what-it-leaves-behind).
 
-This guide was checked against the source of Omarchy 4.6.2, the standard edition for Intel and AMD computers.
+This guide was checked against the source of Omarchy 4.6.3, the standard edition for Intel and AMD computers.
 
 ## What Remove Preinstalls deletes
 
@@ -99,7 +100,7 @@ hl.unbind("SUPER + SHIFT + CTRL + A")
 hl.unbind("SUPER + code:49")
 ```
 
-**An update may have installed more agents.** iHat3Microsoft went from 4.0.5 to 4.6.1 and [got Claude Code, Codex and Muse Code](https://github.com/omacom/omarchy/issues/24048) without asking for them. The update had found old copies that earlier versions of Omarchy set up. The same step is still in 4.6.2. You can remove each one under **Remove > AI > CLI**, which keeps your sign-ins in case you want it back.
+**An update may have installed more agents.** iHat3Microsoft went from 4.0.5 to 4.6.1 and [got Claude Code, Codex and Muse Code](https://github.com/omacom/omarchy/issues/24048) without asking for them. The update had found old copies that earlier versions of Omarchy set up. The same step is still in 4.6.3. You can remove each one under **Remove > AI > CLI**, which keeps your sign-ins in case you want it back.
 
 ## Remove one app at a time
 
@@ -166,7 +167,7 @@ The best time to do that is right after you install, before you add web apps of 
 
 ## How we checked this
 
-We ran Omarchy 4.6.2's own remove and restore scripts in a test folder, with two launchers of our own added. The step that uninstalls packages was replaced with a stand-in. We also ran the backup commands and loaded the shortcut examples with Omarchy's shortcut files.
+We ran Omarchy 4.6.3's own remove and restore scripts in a test folder, with two launchers of our own added. The step that uninstalls packages was replaced with a stand-in. We also ran the backup commands and loaded the shortcut examples with Omarchy's shortcut files.
 
 The sizes come from the package lists in Omarchy's stable repository on December 23, 2026. They include supporting packages that nothing else in a new install needs, so yours may differ. We did not uninstall the apps on a real computer.
 

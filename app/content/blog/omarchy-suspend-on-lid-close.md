@@ -4,7 +4,7 @@ slug = "omarchy-suspend-on-lid-close"
 description = "On a charger, Omarchy 4.6 locks but stays awake when you close the lid. Make it sleep, or keep a job running with the lid shut."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-23"
+updated = "2026-12-24"
 draft = false
 +++
 
@@ -19,11 +19,11 @@ Here is how to get the behavior you want:
 | Never sleep when the lid closes | [Turn off lid suspend](#never-suspend-when-the-lid-closes) |
 | Work on an external display with the lid closed | Nothing, but stay on the charger |
 
-This guide was checked against the source of Omarchy 4.6.2 and systemd 262.2, the part of the system that handles the lid.
+This guide was checked against the source of Omarchy 4.6.3 and systemd 262.2, the part of the system that handles the lid.
 
 ## What closing the lid does
 
-| When you close the lid | What Omarchy 4.6.2 does |
+| When you close the lid | What Omarchy 4.6.3 does |
 | --- | --- |
 | On battery, no external display | Locks and suspends |
 | On a charger, no external display | Locks and stays awake |
@@ -62,7 +62,7 @@ busctl get-property org.freedesktop.login1 \
 
 It should print `s "suspend"`. If it still says `ignore`, restart the computer and check again.
 
-With an external display connected, the laptop still stays awake when you close it. But if that display drops out for a moment, the laptop can now suspend. If you use a dock with the lid closed, keep Omarchy's default. If apps look too big or too small on that display, here is [how to fix their scale](/blog/omarchy-scaling).
+With an external display connected, the laptop still stays awake when you close it. But if that display drops out for a moment, the laptop can now suspend. If you use a dock with the lid closed, keep Omarchy's default. If apps look too big or too small on that display, here is [how to fix their scale](/blog/omarchy-scaling). If it stays black, here is [how to find out why](/blog/omarchy-external-monitor-not-working).
 
 To undo the change, delete your file and reload:
 
@@ -119,7 +119,7 @@ This covers battery power, and Omarchy's default already covers the charger. If 
 
 ## Keep the lid open during an update {#keep-the-lid-open-during-an-update}
 
-`omarchy update` asks the system not to sleep, but that request doesn't cover the lid. If you close it on battery, the laptop can suspend in the middle of the update. Roriz [tested the same request on a laptop](https://github.com/omacom/omarchy/issues/10203) with Omarchy 4.0.2, and it slept anyway. Version 4.6.2 still makes the same request. A [fix is in review](https://github.com/omacom/omarchy/pull/14971).
+`omarchy update` asks the system not to sleep, but that request doesn't cover the lid. If you close it on battery, the laptop can suspend in the middle of the update. Roriz [tested the same request on a laptop](https://github.com/omacom/omarchy/issues/10203) with Omarchy 4.0.2, and it slept anyway. Version 4.6.3 still makes the same request. A [fix is in review](https://github.com/omacom/omarchy/pull/14971).
 
 If you made the charger change above, this applies on a charger too. Leave the lid open until the update finishes. If one was cut off and something broke, here is [how to roll it back](/blog/omarchy-rollback-update).
 
@@ -145,7 +145,7 @@ It doesn't work with Secure Boot on, or on Apple Silicon Macs. The [sleep page o
 
 ## Omarchy doesn't suspend when idle
 
-Leave the laptop open and Omarchy starts the screensaver after two and a half minutes and locks after five. It doesn't suspend, on battery or on a charger. You can change both times in [`~/.config/omarchy/shell.json`](https://omarchy.org/manual/toggles-idle-screensaver/), but 4.6.2 has no setting for idle suspend. If you want it to sleep when you walk away, choose **Suspend** from the System menu.
+Leave the laptop open and Omarchy starts the screensaver after two and a half minutes and locks after five. It doesn't suspend, on battery or on a charger. You can change both times in [`~/.config/omarchy/shell.json`](https://omarchy.org/manual/toggles-idle-screensaver/), but 4.6.3 has no setting for idle suspend. If you want it to sleep when you walk away, choose **Suspend** from the System menu.
 
 ## Check whether it really slept
 
@@ -161,7 +161,7 @@ After at least five minutes asleep on battery, the power panel (`Super + Ctrl + 
 
 ## How we checked this
 
-We read the lid, idle and update scripts in Omarchy 4.6.2, and the lid code and [documentation](https://www.freedesktop.org/software/systemd/man/latest/logind.conf.html) of systemd 262.2. We also ran Omarchy's own lid-close test, which uses simulated hardware, and it passed. We ran the commands that add and remove the settings files in a test folder.
+We read the lid, idle and update scripts in Omarchy 4.6.3, and the lid code and [documentation](https://www.freedesktop.org/software/systemd/man/latest/logind.conf.html) of systemd 262.2. We also ran Omarchy's own lid-close test, which uses simulated hardware, and it passed. We ran the commands that add and remove the settings files in a test folder.
 
 We did not test this on a real laptop. The charger fix has been: bitshaker [closed the lid of a MacBook Pro](https://github.com/omacom/omarchy/issues/22461) with the setting in place and confirmed that it slept and woke up.
 
