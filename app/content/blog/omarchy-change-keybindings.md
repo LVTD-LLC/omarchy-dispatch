@@ -4,7 +4,7 @@ slug = "omarchy-change-keybindings"
 description = "Add, replace or remove Omarchy shortcuts in bindings.lua, see which keys are still free, and fix shortcuts that stopped working or do two things."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-24"
+updated = "2026-12-25"
 draft = false
 +++
 
@@ -97,7 +97,7 @@ Copy the text from there, but don't edit those files. The next update overwrites
 
 ## Turn Caps Lock into Ctrl or Escape
 
-This is a keyboard setting, so it goes in `~/.config/hypr/input.lua`:
+This is a keyboard setting, so it goes in `~/.config/hypr/input.lua`, the same file as [your touchpad settings](/blog/omarchy-touchpad):
 
 ```lua
 hl.config({

@@ -4,7 +4,7 @@ slug = "omarchy-suspend-on-lid-close"
 description = "On a charger, Omarchy 4.6 locks but stays awake when you close the lid. Make it sleep, or keep a job running with the lid shut."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-24"
+updated = "2026-12-25"
 draft = false
 +++
 
@@ -158,6 +158,8 @@ journalctl -b | grep -E 'Lid (closed|opened)|PM: suspend' | tail
 If `PM: suspend entry` comes after `Lid closed`, the laptop slept. If the next line is `Lid opened`, it stayed awake the whole time. If the battery died, use `journalctl -b -1` instead, which reads the session before the last start.
 
 After at least five minutes asleep on battery, the power panel (`Super + Ctrl + P`) also shows how fast the battery drained.
+
+If the laptop wakes up but the touchpad doesn't, see [how to get the touchpad back](/blog/omarchy-touchpad#the-touchpad-stopped-working).
 
 ## How we checked this
 
