@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25
+
+- Published "Omarchy touchpad: change scrolling or fix one that stopped", checked against Omarchy 4.6.3 and Hyprland 0.57.2.
+
 ## 2026-12-24
 
 - Published "Omarchy external monitor not working: how to fix it", checked against Omarchy 4.6.3 and Hyprland 0.57.2.
