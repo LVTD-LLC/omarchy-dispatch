@@ -4,12 +4,13 @@ slug = "omarchy-external-monitor-not-working"
 description = "External or second monitor black or not detected in Omarchy? Two commands show where it fails, so you can go straight to the fix for your case."
 author = "Omarchy Dispatch"
 date = "2026-12-24"
+updated = "2026-12-26"
 draft = false
 +++
 
 Omarchy should turn on an external monitor as soon as you plug it in. If yours stays black, check that the monitor is set to the right input. If your laptop's lid is closed, open it. Then turn the monitor off and on once with its own power button.
 
-If that doesn't help, two commands show where the problem is. If the black monitor is your only screen, [start here instead](#if-its-your-only-screen).
+If that doesn't help, two commands show where the problem is. If the black monitor is your only screen, [start here instead](#if-its-your-only-screen). If you run Omarchy in VirtualBox or VMware, use [our virtual machine guide](/blog/omarchy-virtual-machine).
 
 The first command asks the system which video ports have something connected:
 
