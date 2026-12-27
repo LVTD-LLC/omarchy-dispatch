@@ -4,7 +4,7 @@ slug = "omarchy-remove-preinstalled-apps"
 description = "Remove Preinstalls clears 13 apps and 14 web apps from Omarchy, plus any web apps you added. See what goes, what stays and how to remove the rest."
 author = "Omarchy Dispatch"
 date = "2026-12-23"
-updated = "2026-12-24"
+updated = "2026-12-27"
 draft = false
 +++
 
@@ -161,7 +161,7 @@ Choose **Install > Preinstalls**. It reinstalls the apps, the web apps and the s
 
 ## Can you install Omarchy without the extra apps?
 
-No. People have asked for a minimal install, and in October 2025 Omarchy's creator, David Heinemeier Hansson, [answered](https://github.com/omacom/omarchy/discussions/1155#discussioncomment-14784131): "Bare mode is not coming back." His advice was to uninstall what you don't want.
+No. People have asked for a minimal install, and in October 2025 Omarchy's creator, David Heinemeier Hansson, [answered](https://github.com/omacom/omarchy/discussions/1155#discussioncomment-14784131): "Bare mode is not coming back." His advice was to uninstall what you don't want. If you'd rather start with less and build up, see [how CachyOS compares](/blog/omarchy-vs-cachyos).
 
 The best time to do that is right after you install, before you add web apps of your own.
 
