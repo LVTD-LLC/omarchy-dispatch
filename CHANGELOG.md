@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-27
+
+- Published "Omarchy vs CachyOS: which one should you install?", checked against Omarchy 4.6.3 and the CachyOS November 2026 release.
+
 ## 2026-12-26
 
 - Published "Omarchy in VirtualBox or VMware: fix the black screen", checked against Omarchy 4.6.3 and Hyprland 0.57.2.
