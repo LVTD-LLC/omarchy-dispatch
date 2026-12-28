@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- Published "Omarchy Wi-Fi not working: how to fix it", checked against Omarchy 4.6.3.
+
 ## 2026-12-27
 
 - Published "Omarchy vs CachyOS: which one should you install?", checked against Omarchy 4.6.3 and the CachyOS November 2026 release.
