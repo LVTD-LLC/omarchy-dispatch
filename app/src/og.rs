@@ -71,6 +71,12 @@ pub fn load(
             title: title.into(),
             description: description.into(),
         }));
+        pages.push(Page {
+            path: crate::shortcuts::PATH.into(),
+            label: "Free tool".into(),
+            title: crate::shortcuts::TITLE.into(),
+            description: crate::shortcuts::DESCRIPTION.into(),
+        });
         #[cfg(feature = "blog")]
         {
             pages.push(Page {

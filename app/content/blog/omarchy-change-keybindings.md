@@ -4,7 +4,7 @@ slug = "omarchy-change-keybindings"
 description = "Add, replace or remove Omarchy shortcuts in bindings.lua, see which keys are still free, and fix shortcuts that stopped working or do two things."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-25"
+updated = "2026-12-29"
 draft = false
 +++
 
@@ -31,7 +31,9 @@ Hyprland runs every action attached to a shortcut. If you use `o.bind` on a key 
 
 `Super + Shift + S` is an easy one to trip over, because Windows uses it for screenshots. In Omarchy it opens Google Maps. Add a screenshot there with `o.bind` and you get a screenshot and a map. `o.rebind` removes the old action first.
 
-Before you pick a key, search for it in the `Super + K` list, or print the list in a terminal:
+To skip the guesswork, use our [shortcut checker](/tools/omarchy-shortcuts). Pick a combination and it tells you whether Omarchy uses it, then writes the right line for you.
+
+The checker only knows the defaults. To see your own shortcuts too, search the `Super + K` list, or print it in a terminal:
 
 ```bash
 omarchy menu keybindings --print
@@ -39,7 +41,7 @@ omarchy menu keybindings --print
 
 ## Which letters are free
 
-We loaded Omarchy 4.6.3's own shortcut files and listed the letters that nothing uses. This is for the standard edition; the China edition has different app shortcuts.
+We loaded Omarchy 4.6.3's own shortcut files and listed the letters that nothing uses. This is for the standard edition; the China edition has different app shortcuts. The [full list of shortcuts](/tools/omarchy-shortcuts#list) covers numbers, arrows and every other key.
 
 | Hold | Free letters |
 | --- | --- |

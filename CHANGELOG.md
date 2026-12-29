@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-29
+
+- Added a shortcut checker at /tools/omarchy-shortcuts. It shows whether a key combination is free in Omarchy 4.6.3, writes the line that changes it, and lists every default shortcut to search or print.
+- Updated the Wi-Fi guide: two problems it describes now have fixes that aren't in a stable release yet.
+
 ## 2026-12-28
 
 - Published "Omarchy Wi-Fi not working: how to fix it", checked against Omarchy 4.6.3.

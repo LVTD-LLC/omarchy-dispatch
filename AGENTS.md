@@ -18,6 +18,9 @@ done once at startup or at build time. No JavaScript build step.
 app/                 The product. Edit freely.
   build.rs             rebuild when Markdown content changes
   content/blog/        Markdown posts with TOML front matter
+  content/tools/       generated data: omarchy-shortcuts.json comes from scripts/omarchy_shortcuts.py;
+                       regenerate it on each Omarchy release and update shortcuts::UPDATED
+  src/shortcuts.rs     shortcut checker data and page (/tools/omarchy-shortcuts); assets/shortcuts.js runs it in the browser
   src/blog.rs          optional blog parsing, validation, startup rendering, RSS
   src/main.rs          CLI: serve (default) | migrate | admin grant/revoke
   src/lib.rs           AppState, build()

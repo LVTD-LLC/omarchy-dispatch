@@ -51,6 +51,7 @@ pub mod passkeys;
 pub mod routes;
 #[cfg(feature = "auth")]
 pub mod settings;
+pub mod shortcuts;
 #[cfg(feature = "social-login")]
 pub mod social_login;
 mod structured_data;
@@ -242,6 +243,7 @@ pub fn build_configured(
                 @for path in views::company::PATHS.iter().chain(&views::legal::PATHS) {
                     url { loc { (cfg.site_url.trim_end_matches('/')) (path) } }
                 }
+                url { loc { (cfg.site_url.trim_end_matches('/')) (shortcuts::PATH) } lastmod { (shortcuts::UPDATED) } }
                 (blog_urls)
             }
         }
@@ -311,6 +313,7 @@ pub fn worker_router() -> axum::Router {
 pub fn indexnow_paths(state: &SharedState) -> Vec<String> {
     let mut paths = vec!["/".to_string()];
     paths.extend(views::company::PATHS.iter().chain(&views::legal::PATHS).map(|path| path.to_string()));
+    paths.push(shortcuts::PATH.into());
     #[cfg(feature = "blog")]
     {
         paths.push("/blog".into());
