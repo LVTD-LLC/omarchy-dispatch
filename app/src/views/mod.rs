@@ -18,6 +18,7 @@ pub mod oauth_server;
 pub mod pages;
 #[cfg(feature = "auth")]
 pub mod settings;
+pub mod tools;
 #[cfg(feature = "auth")]
 pub mod two_factor;
 
@@ -120,6 +121,9 @@ pub fn layout_with_metadata(
                     (analytics_script(state, page.user))
                     (sentry_script(state))
                 }
+                @if page.path == crate::shortcuts::PATH {
+                    script defer src=(state.asset_url("shortcuts.js")) {}
+                }
             }
             body {
                 (navbar(state, &page))
@@ -216,6 +220,7 @@ fn navbar(state: &AppState, page: &Page<'_>) -> Markup {
                     nav class="resource-nav" aria-label="Resources" {
                         @if cfg!(feature = "docs") { a class="nav-link" href="/docs" { "Docs" } }
                         @if cfg!(feature = "blog") { a class="nav-link" href="/blog" { "Blog" } }
+                        a class="nav-link" href=(crate::shortcuts::PATH) { "Shortcuts" }
                     }
                     (account_actions(state, page))
                 }

@@ -397,3 +397,58 @@ img.account-avatar { object-fit: cover; }
 .dispatch-panel a { color:#a8ecc6; text-decoration:underline; text-underline-offset:3px; }
 .dispatch-panel .dispatch-fields { margin-top:1.4rem; }
 .dispatch-error { color:#ffb4a8; font-weight:700; }
+
+/* Free tools */
+.tool { max-width:860px; margin:0 auto; }
+.tool .lede a, .tool-list a { color:var(--accent); text-decoration:underline; text-underline-offset:3px; }
+.tool-panel { display:flex; flex-direction:column; gap:18px; padding:clamp(1rem,4vw,1.75rem); border:1px solid var(--border-strong); border-radius:var(--radius); background:var(--card); }
+.tool-panel fieldset { margin:0; padding:0; border:0; min-width:0; }
+.tool-panel legend, .tool-filter span { padding:0; margin-bottom:10px; font-weight:600; }
+.tool-panel input:not([type="checkbox"]), .tool-panel select, .tool-filter input { width:100%; min-width:0; min-height:44px; padding:8px 12px; border:1px solid var(--border-strong); border-radius:var(--radius); background:var(--bg); color:var(--fg); font:inherit; font-size:16px; }
+.tool-panel :is(input, select, pre, button):focus-visible, .tool-filter input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.tool-keys { display:flex; flex-wrap:wrap; gap:10px; }
+.tool-mod { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid var(--border-strong); border-radius:var(--radius); cursor:pointer; font-family:var(--mono); font-size:14px; }
+.tool-mod:has(input:checked) { border-color:var(--accent); background:var(--accent-soft); }
+.tool-mod input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+.tool-key { flex:1 1 170px; }
+.tool-verdict { font-size:18px; line-height:1.5; }
+.tool-verdict strong { color:var(--accent); }
+.tool-panel [data-note] { margin-top:8px; font-size:14px; }
+.tool-panel [data-note]:empty, .tool-count:empty { display:none; }
+.tool-action { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; }
+.tool-action legend { margin-bottom:10px; }
+.tool-action label { display:flex; flex-direction:column; justify-content:flex-end; gap:6px; font-size:14px; }
+.tool-action label[hidden] { display:none; }
+.tool-output { display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+.tool-output pre { width:100%; margin:0; padding:16px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-soft); white-space:pre-wrap; overflow-wrap:anywhere; }
+.tool-output pre code { font-size:15px; }
+.tool-output .is-message code { font-family:var(--font); color:var(--fg-muted); }
+.tool-output .btn { min-height:44px; }
+.tool-output .btn:disabled { opacity:.55; cursor:not-allowed; }
+.tool-list { margin-top:56px; }
+.tool-list-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+.tool-list h2 { font-size:26px; line-height:1.3; scroll-margin-top:88px; }
+.tool-list h3 { margin:32px 0 8px; font-size:18px; }
+.tool-count { margin-top:12px; }
+.tool-filter { display:block; margin-top:18px; }
+.tool-filter span { display:block; }
+.tool-list table { width:100%; border-collapse:collapse; font-size:15px; }
+.tool-list tbody tr { border-top:1px solid var(--border); }
+.tool-list th[scope="row"] { width:46%; padding:8px 12px 8px 0; text-align:left; vertical-align:top; font-family:var(--mono); font-size:13px; font-weight:500; line-height:1.7; }
+.tool-list td { padding:8px 0; vertical-align:top; }
+.tool-app { margin-left:3px; color:var(--accent); }
+.tool-group + p { margin-top:20px; }
+.tool-notes { margin-top:56px; }
+@media print {
+  .site-header, .site-footer, .tool .lede, .tool-panel, .tool-list .btn, .tool-filter, .tool-count, .tool-notes, .tool .blog-signup { display:none; }
+  .tool { max-width:none; padding:0; }
+  .tool .blog-heading { display:none; }
+  .tool-list { margin:0; columns:2; column-gap:24px; font-size:9px; }
+  .tool-list-head { column-span:all; }
+  .tool-list h2 { font-size:16px; }
+  .tool-list h3 { margin:10px 0 2px; font-size:11px; break-after:avoid; }
+  .tool-list table, .tool-list th[scope="row"] { font-size:8.5px; }
+  .tool-list th[scope="row"], .tool-list td { padding:1.5px 4px 1.5px 0; line-height:1.35; }
+  .tool-list tr { break-inside:avoid; }
+  .tool-list tbody tr:first-child { break-before:avoid; }
+}

@@ -1161,6 +1161,23 @@ async fn settings_migrations_preserve_existing_accounts_sessions_and_checkout_em
 }
 
 #[sqlx::test(migrations = "../migrations")]
+async fn shortcut_checker_lists_every_shortcut_without_javascript(pool: PgPool) {
+    let app = app(pool);
+    let (status, _, body) = send(&app, get(app::shortcuts::PATH, None)).await;
+    assert_eq!(status, StatusCode::OK);
+    for row in &app::shortcuts::data().rows {
+        let label = maud::html! { th scope="row" { (row.label) } }.into_string();
+        assert!(body.contains(&label), "{}", row.label);
+    }
+    assert!(body.contains("/assets/shortcuts.js"));
+    assert!(body.contains("\"@type\":\"WebApplication\""));
+    assert!(body.contains("action=\"/newsletter\""));
+    let (_, _, home) = send(&app, get("/", None)).await;
+    assert!(home.contains(&format!("href=\"{}\"", app::shortcuts::PATH)));
+    assert!(!home.contains("/assets/shortcuts.js"), "only the tool page loads its script");
+}
+
+#[sqlx::test(migrations = "../migrations")]
 async fn indexnow_matches_only_public_sitemap_pages(pool: PgPool) {
     let cfg = Config {
         bind_addr: "127.0.0.1:0".into(),
@@ -1186,6 +1203,7 @@ async fn indexnow_matches_only_public_sitemap_pages(pool: PgPool) {
                 || path.starts_with("/docs/")
                 || path == "/blog"
                 || path.starts_with("/blog/")
+                || path == app::shortcuts::PATH
                 || app::views::company::PATHS.contains(&path.as_str())
                 || app::views::legal::PATHS.contains(&path.as_str())
         );

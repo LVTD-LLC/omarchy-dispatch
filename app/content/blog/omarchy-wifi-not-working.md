@@ -4,6 +4,7 @@ slug = "omarchy-wifi-not-working"
 description = "No networks, a rejected password or no Wi-Fi after sleep in Omarchy? One command shows where it fails, so you can go straight to the fix for your case."
 author = "Omarchy Dispatch"
 date = "2026-12-28"
+updated = "2026-12-29"
 draft = false
 +++
 
@@ -39,7 +40,7 @@ The command needs Omarchy 4.6 or newer. Run `omarchy version` to see which one y
 
 Press `Super + Ctrl + N` to open the network panel and choose your network. If Omarchy asks for the password, type it again. The eye icon shows what you typed. If it doesn't ask, it is using the password it saved.
 
-If you **changed the password on your router**, Omarchy may keep trying the old one. The panel then says **Network lost** and [never asks for the new password](https://github.com/omacom/omarchy/issues/8620). This happens on some networks that use WPA3, the newest kind of Wi-Fi security, and on some phone hotspots.
+If you **changed the password on your router**, Omarchy may keep trying the old one. The panel then says **Network lost** and [never asks for the new password](https://github.com/omacom/omarchy/issues/8620). This happens on some networks that use WPA3, the newest kind of Wi-Fi security, and on some phone hotspots. A [fix](https://github.com/omacom/omarchy/pull/25365) is finished but isn't in 4.6.3. With it, the panel still says **Network lost** for a moment, then asks for the password.
 
 To fix it, point at the lock next to the network's name and choose **Forget network**. Then select the network again and type the new password. You can also forget it from a terminal:
 
@@ -145,7 +146,7 @@ If it has never worked, look at the code that `omarchy rollcall wifi` prints, su
 - **`14e4:43b1`**, a Broadcom BCM4352 card, found in the 2015 Dell XPS 13 9343. The installer [doesn't add its driver](https://github.com/omacom/omarchy/pull/11655). Get online another way, run `omarchy pkg add broadcom-wl-dkms` and restart.
 - **`14e4:43a0`**, a Broadcom BCM4360 card, found in many MacBooks from 2013 to 2015. If you installed Omarchy 4.5 or 4.6.0, run `sudo limine-mkinitcpio` and restart. That [fixed crosswick's MacBook Pro](https://github.com/omacom/omarchy/issues/18721) without a reinstall or an internet connection. The 4.6.1 installer doesn't have this problem.
 - **Macs with a T2 chip**, made from 2018 to 2020. Their Wi-Fi needs files from macOS, and installing Omarchy [erases them](https://github.com/omacom/omarchy/issues/16287). You can copy them from another Mac with the [t2linux guide](https://wiki.t2linux.org/guides/wifi-bluetooth/). If you haven't installed Omarchy yet, save them first.
-- **`17cb:1103`**, a Qualcomm card. An update from December 24 [stops it from starting](https://github.com/omacom/omarchy/issues/24845). As of December 28, only people on Omarchy's `edge` channel get that update.
+- **`17cb:1103`**, a Qualcomm card. An update from December 24 [stopped it from starting](https://github.com/omacom/omarchy/issues/24845) for people on Omarchy's `edge` channel. A fix reached `edge` on December 29. If you're affected, get online another way and run `omarchy update`. Then run `omarchy pkg add ath12k-board-fallback`, because some computers don't get that part on their own. If you put your own `amss.bin` file in place, [remove it first](https://github.com/omacom/omarchy/issues/24845). Shut down fully and start again. People with a ThinkPad and an ASUS Zenbook 14 say this brought their Wi-Fi back.
 
 If yours isn't here, search [Omarchy's issues](https://github.com/omacom/omarchy/issues) for the code.
 

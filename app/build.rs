@@ -2,6 +2,7 @@ fn main() {
     indexnow_revision();
     println!("cargo:rerun-if-changed=content/blog");
     println!("cargo:rerun-if-changed=content/docs");
+    println!("cargo:rerun-if-changed=content/tools");
 }
 
 // Source identity for automatic IndexNow notifications, including non-Docker builds.

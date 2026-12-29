@@ -46,6 +46,30 @@ pub fn build(state: &AppState) -> HashMap<String, Markup> {
         let kind = if path == "/about" { "AboutPage" } else { "ContactPage" };
         add(path, kind, title, description, json!({"mainEntity": publisher_id}));
     }
+    {
+        use crate::shortcuts::{DESCRIPTION, PATH, TITLE, UPDATED};
+        let url = format!("{origin}{PATH}");
+        add(
+            PATH,
+            "WebPage",
+            TITLE,
+            DESCRIPTION,
+            json!({
+                "dateModified": UPDATED,
+                "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": views::SITE_NAME, "item": format!("{origin}/")},
+                    {"@type": "ListItem", "position": 2, "name": "Omarchy shortcuts", "item": url}
+                ]},
+                "mainEntity": {
+                    "@type": "WebApplication", "name": "Omarchy shortcut checker", "url": url,
+                    "description": DESCRIPTION, "applicationCategory": "UtilitiesApplication",
+                    "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+                    "isAccessibleForFree": true, "publisher": publisher_id,
+                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+                }
+            }),
+        );
+    }
     #[cfg(feature = "blog")]
     {
         add("/blog", "Blog", crate::blog::TITLE, crate::blog::DESCRIPTION, json!({}));

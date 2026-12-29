@@ -59,6 +59,7 @@ pub fn router(state: SharedState) -> Router {
         .route("/sitemap.xml", get(sitemap))
         .route("/robots.txt", get(robots))
         .route("/about", public_page(&state, about))
+        .route(crate::shortcuts::PATH, public_page(&state, shortcuts))
         .route("/contact", public_page(&state, contact))
         .route("/terms", public_page(&state, terms))
         .route("/privacy", public_page(&state, privacy))
@@ -197,6 +198,12 @@ fn home(state: &SharedState, user: Option<&User>) -> Markup {
 fn about(state: &SharedState, user: Option<&User>) -> Markup {
     let page = Page { title: "About", path: "/about", user, body: views::company::about() };
     views::layout(state, page)
+}
+
+fn shortcuts(state: &SharedState, user: Option<&User>) -> Markup {
+    use crate::shortcuts::{DESCRIPTION, PATH, TITLE, body};
+    let page = Page { title: TITLE, path: PATH, user, body: body() };
+    views::layout_with_metadata(state, page, Some(DESCRIPTION), None)
 }
 
 fn contact(state: &SharedState, user: Option<&User>) -> Markup {
