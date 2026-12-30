@@ -4,7 +4,7 @@ slug = "omarchy-scaling"
 description = "Steam or Spotify too big in Omarchy? Choose your scale once in the display panel, even if it already looks right. Then fix the apps that still ignore it."
 author = "Omarchy Dispatch"
 date = "2026-12-24"
-updated = "2026-12-26"
+updated = "2026-12-30"
 draft = false
 +++
 
@@ -74,7 +74,7 @@ If a tool such as nwg-displays writes that file for you, put the line in `~/.con
 
 The line works only while none of your connected screens has a scale saved by the panel. Moving or rotating a screen in the panel, or changing its resolution, saves a scale too. To keep the file in charge, add `omarchy_monitor_panel_settings = false`. That turns off everything you saved in the panel, including resolution and position, so set those in the file as well.
 
-This catches people who upgrade, too. Bgilsing had four 1x screens set up without the panel, and reported that [the update to 4.6.0 doubled the size](https://github.com/omacom/omarchy/issues/22624) of X11 apps. A [fix that reads the scale from your screens](https://github.com/omacom/omarchy/pull/17214) is waiting for review.
+This catches people who upgrade, too. Bgilsing had four 1x screens set up without the panel, and reported that [the update to 4.6.0 doubled the size](https://github.com/omacom/omarchy/issues/22624) of X11 apps. A [fix that reads the scale from your screens](https://github.com/omacom/omarchy/pull/17214) was accepted on December 29, but it isn't in 4.6.3. Until the next release, use one of the settings above.
 
 ## If the app is still too big {#if-the-app-is-still-too-big}
 
