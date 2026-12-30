@@ -4,7 +4,7 @@ slug = "omarchy-external-monitor-not-working"
 description = "External or second monitor black or not detected in Omarchy? Two commands show where it fails, so you can go straight to the fix for your case."
 author = "Omarchy Dispatch"
 date = "2026-12-24"
-updated = "2026-12-26"
+updated = "2026-12-30"
 draft = false
 +++
 
@@ -196,6 +196,7 @@ If the laptop's screen stays black after you unplug every other monitor, press `
 - **Everything is too big or too small:** [change the scale](/blog/omarchy-scaling).
 - **The mouse leaves on the wrong side:** press `Super + Ctrl + D` and drag the screens into the order they have on your desk.
 - **It shows a copy of the laptop:** choose **Extend** in the same panel, or press `Super + Ctrl + Alt + Delete`.
+- **There is a picture but no sound:** choose the monitor in the audio panel, or see [how to get sound over HDMI](/blog/omarchy-sound-not-working#no-sound-over-hdmi).
 - **Your windows are on the other screen:** each monitor has its own workspaces 1 to 10. `Super + Shift + Alt + Arrow` moves a workspace to the monitor on that side.
 
 The [monitors page of the manual](https://omarchy.org/manual/monitors/) covers brightness, rotation and arranging more than two screens.

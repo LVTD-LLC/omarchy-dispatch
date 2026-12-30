@@ -4,7 +4,7 @@ slug = "omarchy-suspend-on-lid-close"
 description = "On a charger, Omarchy 4.6 locks but stays awake when you close the lid. Make it sleep, or keep a job running with the lid shut."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-28"
+updated = "2026-12-30"
 draft = false
 +++
 
@@ -159,7 +159,7 @@ If `PM: suspend entry` comes after `Lid closed`, the laptop slept. If the next l
 
 After at least five minutes asleep on battery, the power panel (`Super + Ctrl + P`) also shows how fast the battery drained.
 
-If the laptop wakes up but the touchpad doesn't, see [how to get the touchpad back](/blog/omarchy-touchpad#the-touchpad-stopped-working). If it wakes up without Wi-Fi, see [how to get Wi-Fi back after sleep](/blog/omarchy-wifi-not-working#wi-fi-is-gone-after-sleep).
+If the laptop wakes up but the touchpad doesn't, see [how to get the touchpad back](/blog/omarchy-touchpad#the-touchpad-stopped-working). If it wakes up without Wi-Fi, see [how to get Wi-Fi back after sleep](/blog/omarchy-wifi-not-working#wi-fi-is-gone-after-sleep). If there is no sound, see [what to do when the speakers go silent](/blog/omarchy-sound-not-working#omarchy-can-see-your-speakers-but-theyre-silent).
 
 ## How we checked this
 

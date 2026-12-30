@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30
+
+- Published "Omarchy sound not working: fix speakers, headphones and mic", checked against Omarchy 4.6.3. The monitor and laptop lid guides link to it.
+- Updated the scaling guide: the fix that picks the right app size on its own is finished, but it isn't in a stable release yet.
+
 ## 2026-12-29
 
 - Added a shortcut checker at /tools/omarchy-shortcuts. It shows whether a key combination is free in Omarchy 4.6.3, writes the line that changes it, and lists every default shortcut to search or print.
