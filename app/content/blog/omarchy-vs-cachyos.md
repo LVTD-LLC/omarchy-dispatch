@@ -4,6 +4,7 @@ slug = "omarchy-vs-cachyos"
 description = "Omarchy is a finished desktop. CachyOS is a fast base you shape yourself. How they compare on speed, gaming and updates, and why not to stack them."
 author = "Omarchy Dispatch"
 date = "2026-12-27"
+updated = "2026-12-31"
 draft = false
 +++
 
@@ -106,7 +107,7 @@ You can start both from a USB stick without changing your disk. On Omarchy's wel
 
 Secure Boot has to be off for either stick. If your Windows drive uses BitLocker, save its recovery key before you change that. On an Apple Silicon Mac, use [Try Omarchy](https://github.com/omacom/try-omarchy) instead of a stick.
 
-Check Wi-Fi, sound and graphics on your own computer. That will tell you more than any benchmark.
+Check Wi-Fi, sound and graphics on your own computer. That will tell you more than any benchmark. For Omarchy, here is [what your computer needs and how to test it](/blog/omarchy-system-requirements).
 
 Back up before you install either one, even next to Windows. A full-disk install erases the drive, and CachyOS says its option to install alongside another system [isn't fully reliable](https://wiki.cachyos.org/installation/installation_on_root/).
 
