@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+
+- Published "Omarchy system requirements: will it run on your PC?", checked against Omarchy 4.6.3. The welcome post and the CachyOS comparison link to it.
+
 ## 2026-12-30
 
 - Published "Omarchy sound not working: fix speakers, headphones and mic", checked against Omarchy 4.6.3. The monitor and laptop lid guides link to it.
