@@ -2,6 +2,7 @@
 
 ## 2026-12-31
 
+- Published "Omarchy vs Ubuntu: which one should you use?", checked against Omarchy 4.6.3 and Ubuntu 26.04 and 26.10. The welcome post, the system requirements guide and the CachyOS comparison link to it.
 - Published "Omarchy system requirements: will it run on your PC?", checked against Omarchy 4.6.3. The welcome post and the CachyOS comparison link to it.
 
 ## 2026-12-30

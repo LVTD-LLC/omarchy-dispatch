@@ -64,7 +64,7 @@ Get more memory if you plan to run Docker, virtual machines or AI models on the 
 
 **Next to Windows or another system,** the installer wants at least 32 GB of free space in one unbroken block, outside any partition. That includes 2 GB for starting the computer. When we ran its size check, exactly 32 GB came out just short, so shrink Windows by at least 35,000 MB. The [manual's example](https://omarchy.org/manual/dual-boot-install/) uses 50 GB.
 
-Back up first. If the disk uses BitLocker, [turn it off](https://omarchy.org/manual/dual-boot-install/#bitlocker) in Windows and wait until decryption finishes before you shrink anything. The installer stops if BitLocker is still on, and suspending it isn't enough here.
+Back up first. If the other system is Linux, [make room from its own USB stick](/blog/omarchy-vs-ubuntu#one-drive), not in Omarchy's installer. If the disk uses BitLocker, [turn it off](https://omarchy.org/manual/dual-boot-install/#bitlocker) in Windows and wait until decryption finishes before you shrink anything. The installer stops if BitLocker is still on, and suspending it isn't enough here.
 
 **On a whole disk,** we found no size check in the installer. That doesn't mean any disk will do. A new install has about 9 GB of software before your own files, and the startup partition takes another 2 GB. One person [ran out of space on an 8 GB disk](https://github.com/omacom/omarchy/issues/13171), and the project's support bot told them to use at least 32 GB. Installing on a whole disk erases everything on it.
 

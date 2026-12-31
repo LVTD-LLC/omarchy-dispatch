@@ -109,7 +109,7 @@ Secure Boot has to be off for either stick. If your Windows drive uses BitLocker
 
 Check Wi-Fi, sound and graphics on your own computer. That will tell you more than any benchmark. For Omarchy, here is [what your computer needs and how to test it](/blog/omarchy-system-requirements).
 
-Back up before you install either one, even next to Windows. A full-disk install erases the drive, and CachyOS says its option to install alongside another system [isn't fully reliable](https://wiki.cachyos.org/installation/installation_on_root/).
+Back up before you install either one, even next to Windows. If you keep another Linux on the same drive, [make room for Omarchy safely](/blog/omarchy-vs-ubuntu#one-drive). A full-disk install erases the drive, and CachyOS says its option to install alongside another system [isn't fully reliable](https://wiki.cachyos.org/installation/installation_on_root/).
 
 ## How we checked this
 
