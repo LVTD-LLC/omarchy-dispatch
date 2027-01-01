@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Copyright year
+
+- Show the current year automatically in the site footer.
+
 ## 2026-12-31
 
 - Published "Omarchy vs Ubuntu: which one should you use?", checked against Omarchy 4.6.3 and Ubuntu 26.04 and 26.10. The welcome post, the system requirements guide and the CachyOS comparison link to it.
