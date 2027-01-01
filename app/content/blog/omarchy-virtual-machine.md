@@ -4,6 +4,7 @@ slug = "omarchy-virtual-machine"
 description = "Omarchy shows a black screen after login in VirtualBox or VMware? Change one setting or add four lines. Plus screen size, guest tools and an easier way."
 author = "Omarchy Dispatch"
 date = "2026-12-26"
+updated = "2027-01-01"
 draft = false
 +++
 
@@ -189,6 +190,6 @@ We read the source of Omarchy 4.6.3 and Hyprland 0.57.2 to see why the bar crash
 
 We did not run Omarchy in VirtualBox or VMware.
 
-If an update breaks your virtual machine later, here is [how to roll it back](/blog/omarchy-rollback-update). A black screen on a real computer has other causes. Start with [the external monitor guide](/blog/omarchy-external-monitor-not-working) if you use one.
+If an update breaks your virtual machine later, here is [how to roll it back](/blog/omarchy-rollback-update). A black screen on a real computer has other causes, so use [the black screen guide](/blog/omarchy-black-screen) for that.
 
 Still black? [Tell us](/contact) which program and version you use, and whether you see a pointer.
