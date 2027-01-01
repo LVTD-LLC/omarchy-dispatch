@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027-01-01 — Black screen guide
+
+- Published "Omarchy stuck on a black screen or logo: how to fix it", checked against Omarchy 4.6.3. The welcome post and the virtual machine, external monitor and rollback guides link to it.
+
 ## 2027-01-01 — Copyright year
 
 - Show the current year automatically in the site footer.

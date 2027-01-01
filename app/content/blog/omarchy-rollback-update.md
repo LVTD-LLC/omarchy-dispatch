@@ -4,7 +4,7 @@ slug = "omarchy-rollback-update"
 description = "Boot the snapshot from before a bad Omarchy update, restore it, and avoid two problems that follow: lost Docker data and skipped migrations."
 author = "Omarchy Dispatch"
 date = "2026-12-22"
-updated = "2026-12-24"
+updated = "2027-01-01"
 draft = false
 +++
 
@@ -16,7 +16,7 @@ How you do that depends on which boot loader you have. Run this to find out:
 omarchy-boot-backend
 ```
 
-If the computer no longer starts, try both keys: hold `Space` for systemd-boot, or press any key as Limine appears.
+If the computer no longer starts, try both keys: hold `Space` for systemd-boot, or press any key as Limine appears. If you aren't sure the update is to blame, [find out where it gets stuck](/blog/omarchy-black-screen).
 
 This guide was checked against the source of Omarchy 4.6.3.
 

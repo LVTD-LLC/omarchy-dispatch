@@ -4,7 +4,7 @@ slug = "omarchy-external-monitor-not-working"
 description = "External or second monitor black or not detected in Omarchy? Two commands show where it fails, so you can go straight to the fix for your case."
 author = "Omarchy Dispatch"
 date = "2026-12-24"
-updated = "2026-12-30"
+updated = "2027-01-01"
 draft = false
 +++
 
@@ -44,7 +44,7 @@ Then press `Ctrl + Alt + F2`, wait three seconds and press `Ctrl + Alt + F1`. Th
 
 If the desktop is still black, press `Ctrl + Alt + F2` again and log in with your username and password. You can run both commands there, but write the second one as `hyprctl --instance 0 monitors all`. To close the desktop so you can log in again, run `uwsm stop`. You lose any unsaved work.
 
-If you don't get a text screen either, restart the computer.
+If you don't get a text screen either, restart the computer. If it stays black from the moment you turn it on, see [how to fix a black screen at startup](/blog/omarchy-black-screen).
 
 ## The computer doesn't see the monitor {#the-computer-doesnt-see-the-monitor}
 
